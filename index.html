@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7f3">
+<meta name="description" content="根据文学理论期末讲义制作的练习、背诵和错题复习工具。">
+<title>文学理论复习室</title>
+<style>:root {
+  color-scheme: light;
+  --page: #f5f7f3;
+  --surface: #fff;
+  --ink: #172e28;
+  --muted: #50635a;
+  --line: #dce5de;
+  --green: #175646;
+  --deep: #143d32;
+  --mint: #dcf1e7;
+  --orange: #f7e4cf;
+  --peach: #f5e6e3;
+  --serif: "Songti SC", "Noto Serif CJK SC", "STSong", SimSun, serif;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  font-size: 16px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); line-height: 1.65; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+button, a, select, textarea, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #4a8c70; outline-offset: 3px; }
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.36; }
+.skip { position: fixed; top: -100px; left: 12px; z-index: 10; padding: 8px 14px; background: white; color: var(--green); }
+.skip:focus { top: 10px; }
+.layout { min-height: 100vh; display: grid; grid-template-columns: 216px minmax(0, 1fr); }
+.sidebar { padding: 32px 18px 22px; display: flex; flex-direction: column; gap: 43px; background: #edf3ee; border-right: 1px solid var(--line); position: sticky; top: 0; height: 100vh; }
+.brand { width: fit-content; border: 0; padding: 0; margin-left: 9px; background: transparent; display: flex; align-items: center; gap: 11px; text-align: left; line-height: 1.25; }
+.brand strong { font-weight: 800; font-size: 18px; letter-spacing: .05em; display: block; }
+.brand small { display: block; margin-top: 5px; font-size: 13px; color: var(--muted); }
+.brand-mark { width: 42px; height: 42px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; background: var(--deep); flex: none; }
+.brand-mark i { display: block; width: 9px; height: 13px; border: 1.5px solid #e4f6ed; border-radius: 3px 1px 1px 2px; transform: skewY(12deg); }
+.brand-mark i + i { border-radius: 1px 3px 2px 1px; transform: skewY(-12deg); }
+.nav { display: grid; gap: 7px; }
+.nav button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 1px solid transparent; padding: 10px 12px; background: transparent; border-radius: 11px; color: var(--muted); font-size: 14px; font-weight: 650; min-height: 45px; }
+.nav button:hover, .nav button[aria-current] { background: #dcebe1; color: var(--deep); }
+.nav button[aria-current] { border-color: #d1e3d9; }
+.nav-symbol { display: inline-grid; width: 21px; height: 21px; flex: none; place-items: center; font-size: 21px; font-family: system-ui, sans-serif; line-height: 1; }
+.nav-count { margin-left: auto; border-radius: 20px; background: #cce3d6; padding: 0 6px; font-size: 12px; }
+.sidebar-footer { margin-top: auto; border-top: 1px solid var(--line); padding: 17px 7px 0; display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.sidebar-footer strong { color: var(--ink); font-size: 13px; }
+.workspace { min-width: 0; }
+.topbar { height: 66px; padding: 0 clamp(20px, 4.2vw, 64px); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 700; }
+.storage-hint { display: flex; align-items: center; gap: 7px; font-weight: 500; color: var(--muted); font-size: 13px; }
+.storage-hint i { width: 7px; height: 7px; border-radius: 50%; background: #4d8b6a; flex: none; }
+main { min-width: 0; max-width: 1400px; padding: 32px clamp(20px, 4.2vw, 64px) 52px; margin: 0 auto; outline: none; }
+.hero { position: relative; isolation: isolate; min-height: 306px; display: flex; align-items: center; border-radius: 24px; overflow: hidden; color: #fff; background: radial-gradient(ellipse at 88% 15%, #28624e 0%, #164237 48%, #12362e 86%); padding: 37px 42px; }
+.hero-copy { width: 64%; position: relative; z-index: 2; }
+.hero-tag { color: #d4ebdc; font-weight: 650; font-size: 14px; letter-spacing: .07em; margin-bottom: 10px; }
+.hero h1 { font-family: var(--serif); font-size: clamp(35px, 4.8vw, 60px); font-weight: 850; letter-spacing: .04em; }
+.hero p { margin-top: 12px; max-width: 360px; color: #e3f0e9; }
+.hero .actions { margin-top: 24px; }
+.hero .btn-primary { background: #e8f6ec; color: #123b30; border-color: #e8f6ec; }
+.hero .btn-primary:hover { background: #fff; color: #123b30; }
+.hero .btn-outline { color: #fff; border-color: #81a99a; background: transparent; }
+.hero .btn-outline:hover { background: #2b6452; }
+.hero-art { position: absolute; width: 370px; height: 290px; right: 3%; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.art-orbit { position: absolute; width: 242px; height: 242px; right: 31px; top: 20px; border: 1px solid #8ab7a580; border-radius: 50%; }
+.art-orbit::after { content: ""; position: absolute; inset: 18px; border: 1px solid #8ab7a540; border-radius: 50%; }
+.art-star { position: absolute; color: #f6d9ae; font-size: 34px; top: 8px; right: 35px; font-family: Georgia, serif; }
+.art-star.second { font-size: 21px; top: 199px; right: 295px; color: #a9d3bd; }
+.art-book { position: absolute; box-shadow: 0 17px 29px #09291f80; border-radius: 10px 5px 11px 8px; border-left: 10px solid #0002; border-bottom: 11px solid #eee3ce; }
+.art-book.back { background: #c9a572; width: 206px; height: 144px; top: 119px; right: 35px; transform: rotate(12deg); }
+.art-book.middle { background: #90b9a5; width: 205px; height: 147px; top: 111px; right: 80px; transform: rotate(-15deg); }
+.art-book.front { background: linear-gradient(150deg,#f6ead5,#dfc198); color: #234b3c; width: 152px; height: 194px; top: 42px; right: 97px; transform: rotate(-12deg); display: grid; place-items: center; }
+.art-book.front::before { content: ""; position: absolute; inset: 13px 12px 12px 9px; border: 1px solid #9c825d; border-radius: 3px; }
+.art-book.front span { writing-mode: vertical-rl; font-family: var(--serif); letter-spacing: .22em; font-size: 25px; font-weight: 850; }
+.art-book.front::after { content: ""; width: 16px; height: 35px; background: #a85643; clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%); position: absolute; bottom: -23px; right: 17px; }
+.section { margin-top: 29px; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+.section-head h2 { font-size: 22px; font-weight: 800; }
+.section-head p { color: var(--muted); font-size: 14px; }
+.mode-grid, .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.panel, .mode-card, .stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 17px; }
+.mode-card { text-align: left; padding: 17px; min-width: 0; display: grid; grid-template-columns: 43px minmax(0,1fr); gap: 4px 12px; align-items: start; }
+.mode-card:hover, .topic-row:hover, .bank-row:hover { border-color: #9cb9a8; background: #fbfdfb; }
+.mode-icon { width: 43px; aspect-ratio: 1; border-radius: 11px; display: grid; place-items: center; font-family: var(--serif); font-weight: 800; font-size: 21px; color: #265445; background: var(--mint); grid-row: span 2; }
+.mode-card:nth-child(2) .mode-icon { background: var(--orange); color: #69472c; }
+.mode-card:nth-child(3) .mode-icon { background: var(--peach); color: #814d46; }
+.mode-card strong { display: block; font-size: 17px; line-height: 1.3; margin: 2px 0 4px; }
+.mode-card small { color: var(--green); font-size: 13px; font-weight: 720; }
+.mode-card p { color: var(--muted); grid-column: 1 / -1; margin-top: 4px; font-size: 14px; }
+.dashboard-bottom { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 14px; }
+.dashboard-bottom > section { min-width: 0; padding: 20px; }
+.progress-content { display: grid; grid-template-columns: 98px minmax(0,1fr); align-items: center; gap: 20px; }
+.ring { width: 98px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(#428568 var(--fill), #e9f0eb 0); display: grid; place-items: center; }
+.ring div { width: 80px; aspect-ratio: 1; border-radius: 50%; background: #fff; display: grid; place-content: center; text-align: center; line-height: 1.15; }
+.ring strong { font-size: 24px; font-variant-numeric: tabular-nums; }
+.ring small { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.progress-rows { display: grid; gap: 9px; }
+.progress-row { display: grid; grid-template-columns: 64px minmax(0,1fr) 45px; align-items: center; gap: 8px; font-size: 13px; }
+.progress-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+.track { height: 7px; border-radius: 8px; background: #eaf1ec; overflow: hidden; }
+.track > i { display: block; min-height: 100%; background: #4a886d; border-radius: inherit; }
+.quick-lines { display: grid; gap: 10px; }
+.quick-lines p { font-size: 14px; color: var(--muted); }
+.quick-lines strong { color: var(--ink); }
+.topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+.topic-row { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; justify-content: space-between; gap: 6px; text-align: left; align-items: center; font-size: 14px; }
+.topic-row small { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.btn { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; text-decoration: none; border: 1px solid transparent; border-radius: 10px; padding: 8px 15px; font-size: 14px; font-weight: 740; background: transparent; }
+.btn-primary { color: #fff; background: var(--green); border-color: var(--green); }
+.btn-primary:hover { background: var(--deep); }
+.btn-primary:disabled { color: #55675d; background: #e6ede8; border-color: #e6ede8; }
+.btn-outline { background: var(--surface); border-color: #ccdcd2; color: var(--green); }
+.btn-outline:hover, .btn-outline[aria-pressed="true"] { background: var(--mint); border-color: #9fbead; }
+.btn-text { padding: 6px 10px; color: var(--green); min-height: 38px; }
+.btn-text:hover { background: var(--mint); }
+.page-head { margin-bottom: 20px; display: flex; justify-content: space-between; align-items: end; gap: 14px; flex-wrap: wrap; }
+.page-head h1 { font-family: var(--serif); font-size: clamp(30px, 4vw, 43px); }
+.page-head p { margin-top: 7px; color: var(--muted); }
+.filter-panel { padding: 16px; margin-bottom: 13px; display: grid; gap: 13px; }
+.filters, .tabs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.filters label { flex: 1 1 170px; max-width: 240px; display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.filters label.search { flex: 3 1 260px; max-width: none; }
+.filters input, select, textarea { width: 100%; background: #fff; border: 1px solid #c8d8ce; border-radius: 10px; min-height: 45px; padding: 9px 12px; }
+select { appearance: none; padding-right: 32px; background: linear-gradient(45deg, transparent 50%, #547364 50%) calc(100% - 15px) calc(50% + 2px)/6px 6px no-repeat, linear-gradient(135deg, #547364 50%, transparent 50%) calc(100% - 9px) calc(50% + 2px)/6px 6px no-repeat, #fff; }
+.bank-list { display: grid; gap: 8px; }
+.bank-row { width: 100%; min-height: 55px; padding: 11px 13px; display: grid; grid-template-columns: 66px minmax(0,1fr) auto; align-items: center; gap: 11px; background: #fff; border: 1px solid var(--line); border-radius: 12px; text-align: left; }
+.bank-row .row-id { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.bank-row .row-title { line-height: 1.45; font-weight: 680; }
+.pill { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; padding: 3px 9px; border-radius: 8px; font-size: 13px; color: #265446; background: var(--mint); font-weight: 650; overflow-wrap: anywhere; }
+.pill.warn { background: #fbebd6; color: #75431b; }
+.pill.neutral { background: #edf2ee; color: var(--muted); }
+.pill.bad { background: #fce8e4; color: #803728; }
+.empty { padding: 26px; color: var(--muted); margin-top: 12px; }
+.empty p { margin: 7px 0 12px; }
+.summary { padding: 22px; }
+.stat-card { padding: 15px; }
+.stat-card strong { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
+.stat-card span { color: var(--muted); font-size: 14px; }
+.practice { max-width: 850px; margin: 0 auto; }
+.practice-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+.practice-top strong { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.practice-card { padding: clamp(17px, 3vw, 32px); margin-top: 13px; }
+.question-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.question-meta .favorite { margin-left: auto; }
+.question-title { font-size: clamp(20px, 3.2vw, 29px); white-space: pre-line; margin: 16px 0; line-height: 1.5; overflow-wrap: anywhere; }
+.material { padding: 12px 14px; background: #f6f7f0; border-left: 3px solid #a6bba9; border-radius: 0 8px 8px 0; margin: 10px 0 16px; }
+.options { display: grid; gap: 8px; }
+.option { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 52px; padding: 9px 12px; border: 1px solid #d6e2d9; border-radius: 10px; background: #fff; text-align: left; font-size: 16px; }
+.option:not(:disabled):hover, .option[aria-pressed="true"] { background: #edf7f0; border-color: #7da88f; }
+.option em { display: grid; place-items: center; flex: none; width: 27px; height: 27px; border-radius: 7px; background: #eaf1eb; font-style: normal; font-weight: 750; font-size: 13px; }
+.option.correct { background: #e4f4e9; border-color: #7ba88c; }
+.option.wrong { background: #fbece9; border-color: #dea59b; }
+.option:disabled { opacity: 1; color: var(--ink); }
+.answer { margin-top: 17px; padding: 15px; background: #f0f7f2; border: 1px solid #d6e8db; border-radius: 12px; }
+.answer p, .answer ol { margin: 7px 0 0; }
+.answer ol { padding-left: 23px; }
+.answer li + li { margin-top: 5px; }
+.answer .caveat { background: #fff2e2; color: #633d1d; padding: 9px 11px; border-radius: 8px; }
+.answer .keywords { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 11px; }
+.answer details { margin-top: 11px; }
+.answer summary { cursor: pointer; color: var(--green); font-weight: 700; }
+.form-label { font-size: 14px; color: var(--muted); display: block; margin-bottom: 6px; }
+textarea { resize: vertical; min-height: 112px; }
+.practice-actions { margin-top: 16px; justify-content: space-between; }
+.practice-actions > div { display: flex; flex-wrap: wrap; gap: 7px; }
+.practice-actions .self-title { font-size: 14px; color: var(--muted); width: 100%; }
+.note-grid { display: grid; gap: 12px; }
+.note-grid details { padding: 15px 17px; }
+.note-grid summary { cursor: pointer; font-size: 18px; font-weight: 760; }
+.note-grid table { border-collapse: collapse; margin: 12px 0; width: 100%; font-size: 15px; }
+.note-grid th, .note-grid td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--line); }
+.note-grid th { width: 30%; }
+.note-grid td { color: var(--muted); }
+.note-grid ul { padding-left: 22px; }
+.note-grid li + li { margin-top: 7px; }
+.option, .note-grid summary, .bank-row { touch-action: manipulation; overflow-wrap: anywhere; }
+.material { margin-inline: 0; overflow-wrap: anywhere; }
+.filters input, .filters select, textarea { font-size: 1rem; }
+.practice-actions .btn { min-height: 48px; }
+.note-grid summary { min-height: 36px; padding-block: 4px; }
+@media (max-width: 1040px) {
+  .layout { grid-template-columns: 178px minmax(0,1fr); }
+  .sidebar { padding-inline: 13px; }
+  .hero-art { right: -14px; transform: translateY(-50%) scale(.83); transform-origin: right center; }
+  .hero { padding-inline: 29px; }
+}
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .sidebar { height: auto; top: auto; position: relative; border-right: 0; border-bottom: 1px solid var(--line); gap: 11px; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left)); }
+  .brand { margin: 0; }
+  .brand-mark { width: 35px; height: 35px; border-radius: 10px; }
+  .brand strong { font-size: 15px; }
+  .brand small { margin-top: 3px; font-size: 12px; }
+  .nav { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 3px; }
+  .nav button { min-height: 46px; padding: 6px 3px; gap: 4px; font-size: 14px; justify-content: center; text-align: center; }
+  .nav-symbol { width: 16px; height: 16px; font-size: 16px; }
+  .nav-count { display: none; }
+  .sidebar-footer { display: none; }
+  main { padding: 17px max(16px, env(safe-area-inset-right)) max(34px, calc(env(safe-area-inset-bottom) + 18px)) max(16px, env(safe-area-inset-left)); }
+  .topbar { height: 44px; padding-right: max(16px, env(safe-area-inset-right)); padding-left: max(16px, env(safe-area-inset-left)); }
+  .hero { min-height: 254px; padding: 23px; border-radius: 17px; }
+  .hero-art { right: 2%; transform: translateY(-50%) scale(.68); }
+}
+@media (max-width: 680px) {
+  .dashboard-bottom { grid-template-columns: 1fr; }
+  .nav button { font-size: 12px; }
+}
+@media (max-width: 540px) {
+  .hero { min-height: 233px; padding: 20px 17px; }
+  .hero-copy { width: 100%; }
+  .hero h1 { width: fit-content; font-size: clamp(28px, 7vw, 35px); letter-spacing: .01em; }
+  .hero-tag { font-size: 13px; }
+  .hero p { max-width: 205px; font-size: 14px; }
+  .hero-art { right: -20px; top: 51%; opacity: .45; transform: translateY(-50%) scale(.37); }
+  .hero .actions { gap: 7px; }
+  .hero .btn { padding-inline: 10px; }
+  .mode-grid { grid-template-columns: 1fr; gap: 8px; }
+  .mode-card { grid-template-columns: 36px minmax(0,1fr); padding: 12px; align-items: center; }
+  .mode-icon { width: 36px; grid-row: span 2; }
+  .mode-card strong { display: inline; margin-right: 6px; }
+  .mode-card p { grid-column: 2; margin-top: 0; }
+  .topic-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .bank-row { grid-template-columns: 55px minmax(0,1fr); }
+  .bank-row .pill { grid-column: 2; }
+  .question-meta .favorite { margin-left: 0; }
+  .practice-card { padding: 15px; }
+  .practice-top strong { text-align: right; line-height: 1.4; }
+  .practice-actions > div:empty { display: none; }
+  .practice-actions .btn { padding-inline: 11px; }
+  .filter-panel { padding: 13px; }
+  .filters label.search { flex-basis: 100%; }
+  .filters label { flex-basis: 120px; min-width: 0; }
+  .answer { padding: 12px; }
+}
+@media (max-width: 365px) {
+  .nav-symbol { display: none; }
+  .hero-art { right: -26px; opacity: .31; }
+  .progress-content { grid-template-columns: 78px minmax(0,1fr); gap: 12px; }
+  .ring { width: 78px; }
+  .ring div { width: 65px; }
+  .progress-row { grid-template-columns: 48px minmax(0,1fr) 36px; gap: 5px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到复习内容</a>
+<div class="layout">
+  <aside class="sidebar">
+    <button class="brand" type="button" data-page="home" aria-label="文学理论复习室首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+      <span><strong>文学理论</strong><small>期末复习室</small></span>
+    </button>
+    <nav class="nav" aria-label="复习导航">
+      <button type="button" data-page="home"><span class="nav-symbol" aria-hidden="true">⌂</span><span>复习首页</span></button>
+      <button type="button" data-page="bank"><span class="nav-symbol" aria-hidden="true">▤</span><span>讲义题库</span></button>
+      <button type="button" data-page="mistakes"><span class="nav-symbol" aria-hidden="true">◇</span><span>错题与收藏</span><span id="nav-count" class="nav-count" hidden></span></button>
+      <button type="button" data-page="notes"><span class="nav-symbol" aria-hidden="true">≋</span><span>易混考点</span></button>
+    </nav>
+    <div class="sidebar-footer"><strong>复习依据</strong><span>马工程《文学理论》第二版</span><span>期末复习讲义</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span id="location">复习首页</span><span class="storage-hint"><i aria-hidden="true"></i><span id="storage-status">进度保存在当前浏览器</span></span></header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<script>const QUESTIONS = [
+  {
+    "no": 1,
+    "q": "文学事业“为千千万万劳动人民”服务这一口号的出处是（　）。",
+    "opts": [
+      "《党的组织和党的出版物》",
+      "《德意志意识形态》",
+      "《怎么办》",
+      "《资本论》"
+    ],
+    "key": "A",
+    "uncertain": false,
+    "label": "“为千千万万劳动人民”",
+    "explanation": "列宁《党的组织和党的出版物》。",
+    "id": "c1",
+    "type": "choice",
+    "topic": "绪论与文论"
+  },
+  {
+    "no": 2,
+    "q": "毛泽东在（　）里指出：“人民生活……是一切文学艺术取之不尽、用之不竭的唯一的源泉。”",
+    "opts": [
+      "《新民主主义论》",
+      "《在延安文艺座谈会上的讲话》",
+      "《矛盾论》",
+      "《实践论》"
+    ],
+    "key": "B",
+    "uncertain": false,
+    "label": "人民生活是文艺的唯一源泉",
+    "explanation": "毛泽东《在延安文艺座谈会上的讲话》。",
+    "id": "c2",
+    "type": "choice",
+    "topic": "绪论与文论"
+  },
+  {
+    "no": 3,
+    "q": "文学活动是由社会生活、（　）等多种要素构成的多环节活动。",
+    "opts": [
+      "作家",
+      "政治家",
+      "读者",
+      "作品"
+    ],
+    "key": "ACD",
+    "uncertain": false,
+    "label": "文学活动四要素",
+    "explanation": "社会生活、作家、作品、读者。",
+    "id": "c3",
+    "type": "choice",
+    "topic": "绪论与文论"
+  },
+  {
+    "no": 4,
+    "q": "毛泽东指出：“文艺作品中反映出来的生活却可以而且应该比普通的实际生活更高，更强烈，（　），因此就更带普遍性。”",
+    "opts": [
+      "更完美",
+      "更有集中性",
+      "更典型",
+      "更理想"
+    ],
+    "key": "BCD",
+    "uncertain": false,
+    "label": "艺术反映高于日常生活",
+    "explanation": "更高、更强烈、更有集中性、更典型、更理想。",
+    "id": "c4",
+    "type": "choice",
+    "topic": "绪论与文论"
+  },
+  {
+    "no": 5,
+    "q": "按照马克思的主张，文学活动应当是“人的（　）的对象化”。",
+    "opts": [
+      "本质力量",
+      "情感力量",
+      "身体力量",
+      "意志力量"
+    ],
+    "key": "A",
+    "uncertain": false,
+    "label": "文学活动的对象化",
+    "explanation": "人的本质力量的对象化。",
+    "id": "c5",
+    "type": "choice",
+    "topic": "绪论与文论"
+  },
+  {
+    "no": 6,
+    "q": "按照马克思的论述，文艺创作应当遵循（　）。",
+    "opts": [
+      "善的规律",
+      "真的规律",
+      "美的规律",
+      "爱的规律"
+    ],
+    "key": "C",
+    "uncertain": false,
+    "label": "文艺创作遵循的规律",
+    "explanation": "按照美的规律来建造。",
+    "id": "c6",
+    "type": "choice",
+    "topic": "绪论与文论"
+  },
+  {
+    "no": 7,
+    "q": "中国有自己的文学理论传统，产生了曹丕、（　）、司空图、严羽、李贽、王夫之、叶燮等文论家。",
+    "opts": [
+      "陶潜",
+      "陆机",
+      "刘勰",
+      "钟嵘"
+    ],
+    "key": "BCD",
+    "uncertain": false,
+    "label": "中国古代文论家",
+    "explanation": "陆机《文赋》、刘勰《文心雕龙》、钟嵘《诗品》。",
+    "id": "c7",
+    "type": "choice",
+    "topic": "绪论与文论"
+  },
+  {
+    "no": 8,
+    "q": "西方文学理论的代表人物有（　）等。",
+    "opts": [
+      "苏格拉底",
+      "亚里士多德",
+      "莱辛",
+      "康德"
+    ],
+    "key": "BCD",
+    "uncertain": false,
+    "label": "西方文论代表人物",
+    "explanation": "亚里士多德、莱辛、康德是题中惯常列举的代表。",
+    "id": "c8",
+    "type": "choice",
+    "topic": "绪论与文论"
+  },
+  {
+    "no": 9,
+    "q": "西方文学理论的代表性观点有（　）。",
+    "opts": [
+      "“模仿”",
+      "“审美无功利”",
+      "“美的艺术”",
+      "“诗缘情”"
+    ],
+    "key": "ABC",
+    "uncertain": false,
+    "label": "西方文论代表性观点",
+    "explanation": "模仿、审美无功利、美的艺术。“诗缘情”见陆机《文赋》。",
+    "id": "c9",
+    "type": "choice",
+    "topic": "绪论与文论"
+  },
+  {
+    "no": 10,
+    "q": "作家根据其生活素材而创作出文学作品，经过（　）的阅读和接受后，文学活动的整个过程才完成。",
+    "opts": [
+      "读者",
+      "哲学家",
+      "批评者",
+      "伦理学家"
+    ],
+    "key": "A",
+    "uncertain": false,
+    "label": "谁完成接受环节",
+    "explanation": "读者阅读和接受，使文学活动的过程得以完成。",
+    "id": "c10",
+    "type": "choice",
+    "topic": "绪论与文论"
+  },
+  {
+    "no": 11,
+    "q": "文学理论在研究文学活动的普遍规律和特性时，主要运用（　）等方式。",
+    "opts": [
+      "概念",
+      "判断",
+      "情感",
+      "推理"
+    ],
+    "key": "ABD",
+    "uncertain": false,
+    "label": "理论研究的思维方式",
+    "explanation": "概念、判断、推理。",
+    "id": "c11",
+    "type": "choice",
+    "topic": "绪论与文论"
+  },
+  {
+    "no": 12,
+    "q": "乔纳森·卡勒认为当代文学理论具有（　）等特点。",
+    "opts": [
+      "跨学科性",
+      "分析和话语",
+      "思辨性",
+      "对常识的批评"
+    ],
+    "key": "ABCD",
+    "uncertain": true,
+    "label": "卡勒论理论的特点",
+    "explanation": "跨学科、分析与思辨、批评常识、反思性。B 按题意理解。",
+    "id": "c12",
+    "type": "choice",
+    "topic": "绪论与文论",
+    "caveat": "讲义按题意暂取 ABCD。卡勒的原表述为“分析与思辨”，题目把“分析和话语”与“思辨性”并列，措辞有出入。"
+  },
+  {
+    "no": 13,
+    "q": "“夫诗有别材，非关书也；诗有别趣，非关理也。”这段话出自（　）。",
+    "opts": [
+      "《诗式》",
+      "《二十四诗品》",
+      "《沧浪诗话》",
+      "《姜斋诗话》"
+    ],
+    "key": "C",
+    "uncertain": false,
+    "label": "“诗有别材”“诗有别趣”",
+    "explanation": "严羽《沧浪诗话》。",
+    "id": "c13",
+    "type": "choice",
+    "topic": "绪论与文论"
+  },
+  {
+    "no": 14,
+    "q": "（　）曾以“朦胧”（也译为“含混”）解释蕴藉现象：“当我们感到作者所指的东西并不清楚明了，同时，即使对原文没有误解也可能产生多种解释的时候，在这样的情况下，作品该处便可称之为朦胧。”",
+    "opts": [
+      "威廉·燕卜荪",
+      "韦勒克",
+      "雅各布森",
+      "索绪尔"
+    ],
+    "key": "A",
+    "uncertain": false,
+    "label": "“朦胧”或“含混”",
+    "explanation": "燕卜荪用含混说明同一表达可能产生多种理解。",
+    "id": "c14",
+    "type": "choice",
+    "topic": "绪论与文论"
+  },
+  {
+    "no": 15,
+    "q": "文学作为审美艺术的特征，主要体现为（　）。",
+    "opts": [
+      "情感性",
+      "形象性",
+      "思想性",
+      "超越性"
+    ],
+    "key": "ABD",
+    "uncertain": false,
+    "label": "文学作为审美艺术",
+    "explanation": "情感性、形象性、超越性。",
+    "id": "c15",
+    "type": "choice",
+    "topic": "文学性质与功能"
+  },
+  {
+    "no": 16,
+    "q": "（　）在论述诗之“兴”“观”的关系时说：“于所兴而可观，其兴也深；于所观而可兴，其观也审。”",
+    "opts": [
+      "钟嵘",
+      "司空图",
+      "严羽",
+      "王夫之"
+    ],
+    "key": "D",
+    "uncertain": false,
+    "label": "“于所兴而可观”",
+    "explanation": "王夫之谈“兴”与“观”的相互贯通。",
+    "id": "c16",
+    "type": "choice",
+    "topic": "文学性质与功能"
+  },
+  {
+    "no": 17,
+    "q": "“若乃春风春鸟，秋月秋蝉，夏云暑雨，冬月祁寒，斯四候之感诸诗者也。嘉会寄诗以亲，离群托诗以怨。……凡斯种种，感荡心灵，非陈诗何以展其义，非长歌何以骋其情？”这段话出自（　）。",
+    "opts": [
+      "《诗大序》",
+      "《诗品序》",
+      "《二十四诗品》",
+      "《姜斋诗话》"
+    ],
+    "key": "B",
+    "uncertain": false,
+    "label": "“春风春鸟，秋月秋蝉”",
+    "explanation": "钟嵘《诗品序》，由四时物候与人事感发诗情。",
+    "id": "c17",
+    "type": "choice",
+    "topic": "文学性质与功能"
+  },
+  {
+    "no": 18,
+    "q": "（　）以“文外之重旨”“义生文外”“余味曲包”等词语来界定文学之“隐”，揭示出文学具有韵味无穷而含义丰富的蕴藉性。",
+    "opts": [
+      "钟嵘",
+      "司空图",
+      "刘勰",
+      "皎然"
+    ],
+    "key": "C",
+    "uncertain": false,
+    "label": "“文外之重旨”",
+    "explanation": "刘勰《文心雕龙·隐秀》，以“隐”说明言外之意。",
+    "id": "c18",
+    "type": "choice",
+    "topic": "文学性质与功能"
+  },
+  {
+    "no": 19,
+    "q": "（　）将文学的蕴藉性表述为“言有尽而意无穷”。",
+    "opts": [
+      "陆机",
+      "曹丕",
+      "严羽",
+      "刘勰"
+    ],
+    "key": "C",
+    "uncertain": false,
+    "label": "“言有尽而意无穷”",
+    "explanation": "严羽《沧浪诗话》，这道题考蕴藉性。",
+    "id": "c19",
+    "type": "choice",
+    "topic": "文学性质与功能"
+  },
+  {
+    "no": 20,
+    "q": "作为文学的媒介，语言深刻、全面地影响着文学活动的每一个环节，使文学呈现出有别于其他艺术的间接性、（　）和蕴藉性特征。",
+    "opts": [
+      "形象性",
+      "超越性",
+      "精神性",
+      "认识性"
+    ],
+    "key": "C",
+    "uncertain": false,
+    "label": "文学作为语言艺术",
+    "explanation": "间接性、精神性、蕴藉性。",
+    "id": "c20",
+    "type": "choice",
+    "topic": "文学性质与功能"
+  },
+  {
+    "no": 21,
+    "q": "文学作为一种社会意识形态，是作家在社会生活中依据一定的立场、观点和方法所进行的艺术创造，具有（　）等特征。",
+    "opts": [
+      "认识性",
+      "倾向性",
+      "超越性",
+      "实践性"
+    ],
+    "key": "ABD",
+    "uncertain": false,
+    "label": "文学作为社会意识形态",
+    "explanation": "认识性、倾向性、实践性。",
+    "id": "c21",
+    "type": "choice",
+    "topic": "文学性质与功能"
+  },
+  {
+    "no": 22,
+    "q": "文学情感性的具体表现形态多样：（　）。",
+    "opts": [
+      "可以是对美好事物的由衷向往和赞美",
+      "可以是对丑恶现象的无情暴露和批判",
+      "可以是对崇高力量和精神的礼拜和敬仰",
+      "可以是对卑下者的鄙夷和唾弃"
+    ],
+    "key": "ABCD",
+    "uncertain": false,
+    "label": "情感性的表现",
+    "explanation": "向往赞美、暴露批判、崇敬礼赞、鄙弃唾斥。",
+    "id": "c22",
+    "type": "choice",
+    "topic": "文学性质与功能"
+  },
+  {
+    "no": 23,
+    "q": "文学是人类（　）掌握世界的一种方式。",
+    "opts": [
+      "科学地",
+      "道德地",
+      "艺术地",
+      "娱乐地"
+    ],
+    "key": "C",
+    "uncertain": false,
+    "label": "文学怎样掌握世界",
+    "explanation": "以艺术的方式掌握世界。",
+    "id": "c23",
+    "type": "choice",
+    "topic": "文学性质与功能"
+  },
+  {
+    "no": 24,
+    "q": "文学价值的来源包括（　）。",
+    "opts": [
+      "作家的艺术创造活动",
+      "生活中有意义的素材",
+      "读者的阅读和再创造",
+      "时代和社会印记的影响"
+    ],
+    "key": "ABCD",
+    "uncertain": true,
+    "label": "文学价值的来源",
+    "explanation": "生活素材与时代条件、作家创造、读者接受共同关联价值。",
+    "id": "c24",
+    "type": "choice",
+    "topic": "文学性质与功能",
+    "caveat": "讲义暂取 ABCD。素材和时代条件关联价值的形成，作家创造和读者接受关联价值的生成与实现。"
+  },
+  {
+    "no": 25,
+    "q": "文学的基本功能包括（　）。",
+    "opts": [
+      "认识功能",
+      "教育功能",
+      "审美功能",
+      "娱乐功能"
+    ],
+    "key": "ABCD",
+    "uncertain": false,
+    "label": "文学的基本功能",
+    "explanation": "认识、教育、审美、娱乐。",
+    "id": "c25",
+    "type": "choice",
+    "topic": "文学性质与功能"
+  },
+  {
+    "no": 26,
+    "q": "强调悲剧的“净化”功能的是（　）。",
+    "opts": [
+      "柏拉图",
+      "亚里士多德",
+      "贺拉斯",
+      "康德"
+    ],
+    "key": "B",
+    "uncertain": false,
+    "label": "悲剧的“净化”",
+    "explanation": "亚里士多德《诗学》，联想怜悯与恐惧。",
+    "id": "c26",
+    "type": "choice",
+    "topic": "文学性质与功能"
+  },
+  {
+    "no": 27,
+    "q": "文艺批评的最高标准之美学观点和历史观点的提出者是（　）。",
+    "opts": [
+      "马克思",
+      "恩格斯",
+      "列宁",
+      "毛泽东"
+    ],
+    "key": "B",
+    "uncertain": false,
+    "label": "最高批评标准",
+    "explanation": "恩格斯，美学观点与历史观点。",
+    "id": "c27",
+    "type": "choice",
+    "topic": "文学性质与功能"
+  },
+  {
+    "no": 28,
+    "q": "（　）认为“灵感大半是由于在潜意识中所酝酿成的东西猛然涌现于意识”。",
+    "opts": [
+      "柏拉图",
+      "宗白华",
+      "华兹华斯",
+      "朱光潜"
+    ],
+    "key": "D",
+    "uncertain": false,
+    "label": "灵感由潜意识突现",
+    "explanation": "朱光潜，以长期酝酿解释突然出现的灵感。",
+    "id": "c28",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 29,
+    "q": "按照心理学的解释，（　）是指以原有表象或经验为基础创造新形象的心理过程。",
+    "opts": [
+      "直觉",
+      "虚构",
+      "想象",
+      "构思"
+    ],
+    "key": "C",
+    "uncertain": false,
+    "label": "在已有表象上创造新形象",
+    "explanation": "想象。抓住“表象”和“新形象”。",
+    "id": "c29",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 30,
+    "q": "语言呈现是作家将构思成熟的（　）用语言表达出来的过程。",
+    "opts": [
+      "艺术世界",
+      "艺术形象",
+      "故事情节",
+      "艺术体验"
+    ],
+    "key": "B",
+    "uncertain": false,
+    "label": "语言呈现的对象",
+    "explanation": "作家把构思成熟的艺术形象用语言表达出来。",
+    "id": "c30",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 31,
+    "q": "文学创作过程涉及的主要环节是（　）。",
+    "opts": [
+      "艺术想象",
+      "创作动因",
+      "艺术构思",
+      "语言呈现"
+    ],
+    "key": "BCD",
+    "uncertain": false,
+    "label": "文学创作的环节",
+    "explanation": "创作动因、艺术构思、语言呈现。想象属于心理机制。",
+    "id": "c31",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 32,
+    "q": "以下描述艺术想象特点的语词包括（　）。",
+    "opts": [
+      "思接千载",
+      "心游万仞",
+      "成竹于胸",
+      "神与物游"
+    ],
+    "key": "ABD",
+    "uncertain": false,
+    "label": "艺术想象的语词",
+    "explanation": "思接千载、心游万仞、神与物游。“成竹于胸”侧重构思。",
+    "id": "c32",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 33,
+    "q": "以下符合以人民为中心创作导向的表述有（　）。",
+    "opts": [
+      "俯首甘为孺子牛",
+      "情变所孕",
+      "为生民立命",
+      "哀民生之多艰"
+    ],
+    "key": "ACD",
+    "uncertain": false,
+    "label": "以人民为中心的创作导向",
+    "explanation": "甘为孺子牛、为生民立命、哀民生之多艰。",
+    "id": "c33",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 34,
+    "q": "（　）是人们在生活中使用的比较自然朴素的语言。",
+    "opts": [
+      "文学语言",
+      "科学语言",
+      "哲学语言",
+      "日常语言"
+    ],
+    "key": "D",
+    "uncertain": false,
+    "label": "生活中自然朴素的语言",
+    "explanation": "日常语言，是文学语言加工的基础。",
+    "id": "c34",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 35,
+    "q": "文学语言的自指性在（　）文体中体现得最为突出。",
+    "opts": [
+      "散文",
+      "小说",
+      "诗歌",
+      "戏剧"
+    ],
+    "key": "C",
+    "uncertain": false,
+    "label": "自指性最突出的文体",
+    "explanation": "诗歌，读者会明显注意到词序、节奏、音韵等形式。",
+    "id": "c35",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 36,
+    "q": "“真实地再现典型环境中的典型人物”，这一命题的提出者是（　）。",
+    "opts": [
+      "马克思",
+      "恩格斯",
+      "巴尔扎克",
+      "狄更斯"
+    ],
+    "key": "B",
+    "uncertain": false,
+    "label": "典型环境中的典型人物",
+    "explanation": "恩格斯《致玛格丽特·哈克奈斯》。",
+    "id": "c36",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 37,
+    "q": "文学象征的特征主要包括（　）。",
+    "opts": [
+      "含蓄性",
+      "暗示性",
+      "哲理性",
+      "多义性"
+    ],
+    "key": "BCD",
+    "uncertain": false,
+    "label": "文学象征的特征",
+    "explanation": "暗示性、哲理性、多义性。",
+    "id": "c37",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 38,
+    "q": "“独照之匠，窥意象而运斤”出自刘勰的（　）。",
+    "opts": [
+      "《艺概》",
+      "《文心雕龙》",
+      "《诗辨》",
+      "《鹤林玉露》"
+    ],
+    "key": "B",
+    "uncertain": false,
+    "label": "“窥意象而运斤”",
+    "explanation": "刘勰《文心雕龙·神思》。",
+    "id": "c38",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 39,
+    "q": "《1844 年经济学哲学手稿》的作者是（　）。",
+    "opts": [
+      "黑格尔",
+      "尼采",
+      "马克思",
+      "福柯"
+    ],
+    "key": "C",
+    "uncertain": false,
+    "label": "《1844 年经济学哲学手稿》",
+    "explanation": "马克思。和第 5、6 题联记。",
+    "id": "c39",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 40,
+    "q": "魏晋时期出现了辨体实践，曹丕的《典论·论文》提出（　）之说，并概括诗与赋的体裁特征。",
+    "opts": [
+      "“四科八体”",
+      "“四分法’",
+      "文笔之辨",
+      "“三分法”"
+    ],
+    "key": "A",
+    "uncertain": false,
+    "label": "曹丕的辨体实践",
+    "explanation": "《典论·论文》“四科八体”。",
+    "id": "c40",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 41,
+    "q": "（　）并不标榜文体和文体学，但他们对文学形式的重视，特别是对文学语言技巧的过细的分析，实际上是把文体学的研究推进到具体的文体手段的更深层次的探究中去。",
+    "opts": [
+      "俄国形式主义批评",
+      "英美新批评派",
+      "结构主义批评",
+      "法兰克福学派"
+    ],
+    "key": "A",
+    "uncertain": true,
+    "label": "文体手段的深入研究",
+    "explanation": "优先考虑俄国形式主义，着眼于构成作品的具体艺术手法。",
+    "id": "c41",
+    "type": "choice",
+    "topic": "创作与作品",
+    "caveat": "讲义暂取 A。题干侧重具体文体手段，英美新批评也重视语言细读，教材原句有待核实。"
+  },
+  {
+    "no": 42,
+    "q": "下列选项属于形成文学风格的主体要素是（　）。",
+    "opts": [
+      "个人气质",
+      "审美趣味",
+      "艺术才华",
+      "写作习惯"
+    ],
+    "key": "ABCD",
+    "uncertain": false,
+    "label": "风格形成的主体要素",
+    "explanation": "作家的个人气质、审美趣味、艺术才华、写作习惯。",
+    "id": "c42",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 43,
+    "q": "文学作品的体裁、情节、结构、表达方式、修辞技巧等形式要素及题材、主题等内容要素，这些都可以归结为形成文学风格的（　）。",
+    "opts": [
+      "主体要素",
+      "客体要素",
+      "外部因素",
+      "内部因素"
+    ],
+    "key": "B",
+    "uncertain": false,
+    "label": "风格形成的客体要素",
+    "explanation": "作品自身的形式与内容要素，如体裁、结构、题材、主题。",
+    "id": "c43",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 44,
+    "q": "作家在生活和创作实践中所养成的相对稳定的个人气质、审美趣味、艺术才华、写作习惯等，这些都可以归结为形成文学风格的（　）。",
+    "opts": [
+      "主体要素",
+      "客体要素",
+      "外部因素",
+      "内部因素"
+    ],
+    "key": "A",
+    "uncertain": false,
+    "label": "风格形成的主体要素",
+    "explanation": "关键词是“作家养成”。和第 42、43 题联记。",
+    "id": "c44",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 45,
+    "q": "读者的素养指的是（　）。",
+    "opts": [
+      "文学艺术修养",
+      "创作经历",
+      "阅读经历"
+    ],
+    "key": "ABC",
+    "uncertain": false,
+    "label": "读者的素养",
+    "explanation": "艺术修养、阅读经验和创作经历均能促进文学接受。",
+    "id": "c45",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 46,
+    "q": "文学语言的共通性体现在（　）等方面。",
+    "opts": [
+      "具有普遍的抽象性",
+      "具有约定俗称的特征",
+      "与社会生活有着密切的联系",
+      "具有稳定性、集体性和时间的继承性"
+    ],
+    "key": "ABCD",
+    "uncertain": false,
+    "label": "对文学语言把握的共通性",
+    "explanation": "抽象概括、约定俗成、与社会生活相连、集体习用和历史传承。题面写作“约定俗称”。",
+    "id": "c46",
+    "type": "choice",
+    "topic": "创作与作品"
+  },
+  {
+    "no": 47,
+    "q": "文学接受活动分为阅读准备、审美感受和审美评价三个阶段，这三个阶段的关系是（　）。",
+    "opts": [
+      "依照顺序梯次进行",
+      "相互交织",
+      "难分先后",
+      "互相分离"
+    ],
+    "key": "BC",
+    "uncertain": false,
+    "label": "接受的三个阶段如何相处",
+    "explanation": "分析时可分阅读准备、审美感受、审美评价，实际相互交织。",
+    "id": "c47",
+    "type": "choice",
+    "topic": "文学接受"
+  },
+  {
+    "no": 48,
+    "q": "读者是文学接受活动的主体，未被读者所阅读和接受的文学作品（　）。",
+    "opts": [
+      "未获得现实性",
+      "是客观的物的存在",
+      "具有现实的价值",
+      "价值仍处在沉睡状态"
+    ],
+    "key": "ABD",
+    "uncertain": false,
+    "label": "作品尚未被阅读的状态",
+    "explanation": "作品作为物已存在，其审美现实性与价值有待读者实现。",
+    "id": "c48",
+    "type": "choice",
+    "topic": "文学接受"
+  },
+  {
+    "no": 49,
+    "q": "审美评价的作用包括（　）。",
+    "opts": [
+      "影响审美感受",
+      "促进读者审美能力的提高",
+      "促进读者素养的提高",
+      "为新一轮的审美感受和审美评价奠定基础"
+    ],
+    "key": "ABCD",
+    "uncertain": true,
+    "label": "审美评价的作用",
+    "explanation": "反馈于审美感受，提升鉴赏能力与素养，为后续接受打基础。",
+    "id": "c49",
+    "type": "choice",
+    "topic": "文学接受",
+    "caveat": "讲义暂取 ABCD，把“读者素养”按广义效果计入。"
+  },
+  {
+    "no": 50,
+    "q": "在文学接受的历史上，作者和读者的关系包括（　）等多种形态。",
+    "opts": [
+      "互动关系",
+      "陌生化的疏离",
+      "知音关系",
+      "界限模糊"
+    ],
+    "key": "BCD",
+    "uncertain": true,
+    "label": "作者与读者关系的具体形态",
+    "explanation": "古典知音关系、现代疏离、网络环境中边界模糊。",
+    "id": "c50",
+    "type": "choice",
+    "topic": "文学接受",
+    "caveat": "讲义暂取 BCD。题干关注具体关系形态，“互动关系”可统摄这些形态。"
+  },
+  {
+    "no": 51,
+    "q": "接受美学认为文学的创造和形成过程本身就隐含着对理想读者的呼吁，优秀的文学作品本身就具有一种（　）。",
+    "opts": [
+      "召唤结构",
+      "相似结构",
+      "呼唤结构"
+    ],
+    "key": "A",
+    "uncertain": false,
+    "label": "作品对读者发出召唤",
+    "explanation": "伊瑟尔的“召唤结构”，文本邀请读者参与意义生成。",
+    "id": "c51",
+    "type": "choice",
+    "topic": "文学接受"
+  },
+  {
+    "no": 52,
+    "q": "读者与作者之间的联系体现在（　）。",
+    "opts": [
+      "都以语言文字为媒介",
+      "都有丰富的文学素养",
+      "都是有情之人",
+      "都有进行文学批评的能力"
+    ],
+    "key": "AC",
+    "uncertain": false,
+    "label": "读者与作者的共同点",
+    "explanation": "以语言文字为媒介，都是有情之人。",
+    "id": "c52",
+    "type": "choice",
+    "topic": "文学接受"
+  },
+  {
+    "no": 53,
+    "q": "读者文学接受的动机包括（　）。",
+    "opts": [
+      "审美动机和娱乐动机",
+      "求知动机和受教动机",
+      "借鉴动机和批评动机",
+      "从众心理与欲望的代替式满足"
+    ],
+    "key": "ABCD",
+    "uncertain": false,
+    "label": "文学接受动机",
+    "explanation": "审美、娱乐、求知、受教、借鉴、批评，也有从众与替代性满足。",
+    "id": "c53",
+    "type": "choice",
+    "topic": "文学接受"
+  },
+  {
+    "no": 54,
+    "q": "文学接受的作用包括（　）等方面。",
+    "opts": [
+      "是传统文学经验和新的文学经验的中介",
+      "建立新的作品的审美价值和文学史的联系",
+      "构建新的作品与已有作品的对照关系",
+      "对新作品进行价值检验和价值判定"
+    ],
+    "key": "ABCD",
+    "uncertain": false,
+    "label": "文学接受的作用",
+    "explanation": "连接新旧经验与作品、联系文学史、比较作品并检验价值。",
+    "id": "c54",
+    "type": "choice",
+    "topic": "文学接受"
+  },
+  {
+    "no": 55,
+    "q": "文学批评类型指的是文学批评论著所体现的评价取向形态，包括（　）等。",
+    "opts": [
+      "鉴赏型批评",
+      "文化型批评",
+      "新闻逸事型批评",
+      "功用型批评"
+    ],
+    "key": "ACD",
+    "uncertain": false,
+    "label": "文学批评的类型",
+    "explanation": "鉴赏、认知、功用、新闻逸事。文化批评是该章所列方法。",
+    "id": "c55",
+    "type": "choice",
+    "topic": "文学批评"
+  },
+  {
+    "no": 56,
+    "q": "俄国形式主义认为文学研究的焦点应该在作品的形式上，包括（　）。",
+    "opts": [
+      "文体",
+      "语言",
+      "手法",
+      "结构"
+    ],
+    "key": "ABCD",
+    "uncertain": false,
+    "label": "俄国形式主义的研究重心",
+    "explanation": "作品的形式组织，包括文体、语言、手法和结构。",
+    "id": "c56",
+    "type": "choice",
+    "topic": "文学批评"
+  },
+  {
+    "no": 57,
+    "q": "精神分析的主要代表人物拉康为了突出语言对于无意识的构成作用及其在社会文化中的功能，采用了（　）对文学文本加以分析。",
+    "opts": [
+      "艺术界",
+      "想象界",
+      "象征界",
+      "现实界"
+    ],
+    "key": "BCD",
+    "uncertain": false,
+    "label": "拉康的三个界域",
+    "explanation": "想象界、象征界、现实界（亦译实在界）。",
+    "id": "c57",
+    "type": "choice",
+    "topic": "文学批评"
+  },
+  {
+    "no": 58,
+    "q": "常见的批评文体主要有（　）。",
+    "opts": [
+      "以诗论诗式",
+      "评点式",
+      "散文式",
+      "评传式"
+    ],
+    "key": "ABD",
+    "uncertain": false,
+    "label": "教材列出的批评文体",
+    "explanation": "以诗论诗、评点、评传，另有序跋、随笔、论文。",
+    "id": "c58",
+    "type": "choice",
+    "topic": "文学批评"
+  },
+  {
+    "no": 59,
+    "q": "在西方文论史中，以文本作为研究重心的批评流派主要有（　）。",
+    "opts": [
+      "英美新批评",
+      "俄国形式主义",
+      "法国结构主义",
+      "文化研究"
+    ],
+    "key": "ABC",
+    "uncertain": false,
+    "label": "以文本为研究重心的流派",
+    "explanation": "英美新批评、俄国形式主义、法国结构主义。",
+    "id": "c59",
+    "type": "choice",
+    "topic": "文学批评"
+  },
+  {
+    "no": 60,
+    "q": "解构批评的主要代表人物有（　）。",
+    "opts": [
+      "德里达",
+      "保罗·德曼",
+      "希利斯·米勒",
+      "理查兹"
+    ],
+    "key": "ABC",
+    "uncertain": false,
+    "label": "解构批评的代表",
+    "explanation": "德里达、保罗·德曼、希利斯·米勒。理查兹关联新批评。",
+    "id": "c60",
+    "type": "choice",
+    "topic": "文学批评"
+  },
+  {
+    "no": 61,
+    "q": "文学批评的标准指的是文学批评的（　）。",
+    "opts": [
+      "真伪标准",
+      "思想标准",
+      "价值标准",
+      "艺术标准"
+    ],
+    "key": "C",
+    "uncertain": true,
+    "label": "批评标准的总称",
+    "explanation": "用于判断文学现象的价值。思想标准和艺术标准是具体尺度。",
+    "id": "c61",
+    "type": "choice",
+    "topic": "文学批评",
+    "caveat": "讲义按批评标准的总称暂取 C。题目若问具体尺度，重点是思想标准与艺术标准。"
+  },
+  {
+    "no": 62,
+    "q": "在西方文论史中，以社会和读者作为研究重心的批评流派主要有（　）。",
+    "opts": [
+      "接受美学",
+      "俄国形式主义",
+      "法国结构主义",
+      "文化研究"
+    ],
+    "key": "AD",
+    "uncertain": false,
+    "label": "以社会或读者为重心的流派",
+    "explanation": "接受美学关注读者，文化研究关注社会文化条件。",
+    "id": "c62",
+    "type": "choice",
+    "topic": "文学批评"
+  },
+  {
+    "no": 63,
+    "q": "雅各布逊通过区别（　）和（　），来探讨诗语的功能问题。",
+    "opts": [
+      "日常语言",
+      "艺术语言",
+      "功能语言",
+      "文学语言"
+    ],
+    "key": "AD",
+    "uncertain": false,
+    "label": "雅各布逊探讨诗语的比较对象",
+    "explanation": "日常语言与文学语言。留意诗语突出表达本身。",
+    "id": "c63",
+    "type": "choice",
+    "topic": "文学批评"
+  },
+  {
+    "no": 64,
+    "q": "加拿大批评家（　）提出文学发展像自然界的四季更替一样，喜剧、传奇、悲剧、讽刺文学分别对应于春夏秋冬四季。",
+    "opts": [
+      "姚斯",
+      "弗莱",
+      "车尔尼雪夫斯基",
+      "尼采"
+    ],
+    "key": "B",
+    "uncertain": false,
+    "label": "文类和四季对应",
+    "explanation": "弗莱。春喜剧、夏传奇、秋悲剧、冬讽刺。",
+    "id": "c64",
+    "type": "choice",
+    "topic": "文学批评"
+  },
+  {
+    "no": 65,
+    "q": "原始初民逐渐形成审美意识上的自觉以及对文学形式的自觉，表现为（　）。",
+    "opts": [
+      "文学创作的自觉化",
+      "审美情感的社会化",
+      "美感特征的个性化",
+      "文学形式的现代化"
+    ],
+    "key": "ABC",
+    "uncertain": false,
+    "label": "初民审美自觉的表现",
+    "explanation": "文学创作自觉化、审美情感社会化、美感特征个性化。",
+    "id": "c65",
+    "type": "choice",
+    "topic": "发生与当代文学"
+  },
+  {
+    "no": 66,
+    "q": "作为（　），文学生产承担着为社会提供精神文化产品的职责，追求的是精神价值和社会效益。",
+    "opts": [
+      "文化行业",
+      "文化职业",
+      "文化产业",
+      "文化事业"
+    ],
+    "key": "D",
+    "uncertain": false,
+    "label": "文学生产追求社会效益的面向",
+    "explanation": "作为文化事业，提供精神文化产品，重视精神价值。",
+    "id": "c66",
+    "type": "choice",
+    "topic": "发生与当代文学"
+  },
+  {
+    "no": 67,
+    "q": "当代文学生产具有（　）的新特点。",
+    "opts": [
+      "生产规模和受众群体日趋扩大",
+      "依托文化产业和文化市场运作",
+      "扩张性和快餐化日趋明显",
+      "组织化和制度化倾向日益明显"
+    ],
+    "key": "ABD",
+    "uncertain": false,
+    "label": "当代文学生产的新特点",
+    "explanation": "受众、规模扩大，依托市场，组织化与制度化。快餐化属消费。",
+    "id": "c67",
+    "type": "choice",
+    "topic": "发生与当代文学"
+  },
+  {
+    "no": 68,
+    "q": "当代社会的图像化在直观层面上首先表现在文化生产与消费的领域，（　）等都是构成这一文化现象的不同组成部分。",
+    "opts": [
+      "电影",
+      "电视",
+      "卡通读物",
+      "网络图像"
+    ],
+    "key": "ABCD",
+    "uncertain": false,
+    "label": "社会图像化的表现",
+    "explanation": "电影、电视、卡通读物、网络图像。",
+    "id": "c68",
+    "type": "choice",
+    "topic": "发生与当代文学"
+  },
+  {
+    "no": 69,
+    "q": "在网络文学中，文学的（　）几乎是同步进行的。",
+    "opts": [
+      "生产",
+      "传播",
+      "评论",
+      "分享"
+    ],
+    "key": "ABC",
+    "uncertain": true,
+    "label": "网络文学近乎同步的环节",
+    "explanation": "作者生产、平台传播、读者评论紧密相接。分享可纳入传播。",
+    "id": "c69",
+    "type": "choice",
+    "topic": "发生与当代文学",
+    "caveat": "讲义暂取 ABC，把“分享”归入传播。"
+  },
+  {
+    "id": "t1",
+    "type": "term",
+    "no": 1,
+    "q": "视域融合",
+    "points": [
+      "伽达默尔",
+      "读者视域",
+      "文本及其历史视域",
+      "对话生成新理解"
+    ],
+    "answer": [
+      "伽达默尔的哲学解释学概念。理解者带着自己的经验与历史处境进入阅读，与文本及其历史传统所形成的视域相遇，在对话中调整原有理解，形成新的理解视域。"
+    ],
+    "expanded": [
+      "视域从哪里来 读者的语言、历史处境和经验决定他从什么角度提问，文本也带着创作时代的经验与意义。",
+      "怎样发生融合 读者用已有理解进入文本，也会因文本提供的新线索而修正自己的理解。读古代离别诗时，个人经验帮助体会离情，诗中的送别礼俗、意象和用语又会补充这种理解。",
+      "和期待视野联记 期待视野着重回答读者带着什么预期进入阅读，视域融合着重回答进入阅读后理解怎样形成和变化。"
+    ]
+  },
+  {
+    "id": "t2",
+    "type": "term",
+    "no": 2,
+    "q": "文学活动",
+    "points": [
+      "社会生活",
+      "作家",
+      "作品",
+      "读者",
+      "创作与接受相联系"
+    ],
+    "answer": [
+      "以文学为中心展开的多环节社会审美活动，由社会生活、作家、作品和读者等要素构成。社会生活为创作提供源泉，作家创造作品，读者通过阅读完成接受。"
+    ],
+    "expanded": [
+      "把四要素串起来 社会生活提供材料，作家选择、加工材料并创作作品，作品承载艺术形象和意蕴，读者通过接受使价值显现。",
+      "把环节连起来 读者的评论和评价还可能反馈给作者，影响后来的写作。文学活动可从创作、传播、接受和批评的联系中理解。",
+      "举例 鲁迅从社会生活中取材，经创作塑造孔乙己，读者通过人物动作、对话和酒店的笑声理解形象并形成评价。"
+    ]
+  },
+  {
+    "id": "t3",
+    "type": "term",
+    "no": 3,
+    "q": "文学的间接性",
+    "points": [
+      "语言符号为中介",
+      "联想想象",
+      "在心中重构形象"
+    ],
+    "answer": [
+      "文学依靠语言文字塑造形象。读者先理解语言符号，再通过联想和想象在头脑中重构人物、景物和情境。这种经语言中介唤起形象的特征也叫非直观性。"
+    ],
+    "expanded": [
+      "交代过程 阅读先发生在语言层面。读者读懂字词和句子以后，再借生活经验想象声音、色彩、动作和场面。",
+      "举例 读“大漠孤烟直，长河落日圆”，视线接触的是文字。广阔沙漠、直立的烟和圆形落日是读者依词句重构的景象。",
+      "联系第 7 章 同一段文字可以唤起不同读者各有细节的图景，文字提供的方位、动作等线索仍对这些想象形成约束。"
+    ]
+  },
+  {
+    "id": "t4",
+    "type": "term",
+    "no": 4,
+    "q": "文学的真实性",
+    "points": [
+      "艺术加工",
+      "合乎生活与情感逻辑",
+      "反映生活的内在联系"
+    ],
+    "answer": [
+      "指文学经过艺术加工，对社会生活及人的情感经验作出合乎生活逻辑、具有真实感的表现。它既体现在人物、情境和情感的可信，也体现在对生活内在联系的揭示。虚构可以达到艺术真实。"
+    ],
+    "expanded": [
+      "两个判断角度 看具体人物、情境与情感是否可感可信，也看作品是否揭示了有代表性的社会关系和生活规律。",
+      "联系虚构与典型 作家可以通过选择、概括和虚构创造可信的人物。典型环境与典型人物的联系有助于把生活的内在矛盾表现出来。",
+      "举例 《骆驼祥子》通过祥子反复失去车、谋生选择越来越少的遭遇，写出当时城市底层劳动者的处境。"
+    ]
+  },
+  {
+    "id": "t5",
+    "type": "term",
+    "no": 5,
+    "q": "文学功能",
+    "points": [
+      "文学实际发挥的作用",
+      "认识",
+      "教育",
+      "审美",
+      "娱乐",
+      "审美为基础"
+    ],
+    "answer": [
+      "指文学在社会生活及读者接受中实际发挥的作用。其基本功能有认识、教育、审美和娱乐，审美是最基本的功能，各项功能往往相互渗透、共同发挥。"
+    ],
+    "expanded": [
+      "四项怎样展开 认识是理解生活和历史，教育是受启发并形成价值判断，审美是获得形象与形式带来的审美体验，娱乐是获得愉悦和休息。",
+      "说明功能的整体性 在一次阅读中，几种功能可以一同发生。审美感受常成为读者获得认识、教育和娱乐的中介。",
+      "举例 读《孔乙己》，描写和叙述方式带来审美体验，读者也从众人的笑声中认识当时的社会冷漠，并产生反思。"
+    ]
+  },
+  {
+    "id": "t6",
+    "type": "term",
+    "no": 6,
+    "q": "文学性",
+    "points": [
+      "俄国形式主义",
+      "雅各布逊",
+      "使作品成为文学的特性",
+      "语言组织与手法"
+    ],
+    "answer": [
+      "俄国形式主义的核心概念，指使作品成为文学作品的特性。雅各布逊强调从语言组织和艺术手法中考察文学性，如语言的诗性功能、叙述安排和陌生化处理。"
+    ],
+    "expanded": [
+      "从哪些方面识别 可以看作品怎样用词、怎样安排节奏与音韵、怎样设置叙述次序。形式的组织会改变读者感受作品的方式。",
+      "联系陌生化 陌生化是激活文学感受的一种手法。文学性回答作品何以具有文学特性，陌生化回答表达怎样使熟悉事物重新被感知。",
+      "举例 “红杏枝头春意闹”用“闹”写春意，让读者注意到词语本身，也让静态的春景有了动态和声势。"
+    ]
+  },
+  {
+    "id": "t7",
+    "type": "term",
+    "no": 7,
+    "q": "陌生化",
+    "points": [
+      "什克洛夫斯基",
+      "新异手法",
+      "打破自动化感知",
+      "延长感受"
+    ],
+    "answer": [
+      "俄国形式主义者什克洛夫斯基提出的艺术手法。它用新异的表达或形式安排重新呈现熟悉的事物，打破自动化感知，延长感受过程，使读者重新感受对象。"
+    ],
+    "expanded": [
+      "常见做法 可以改变词语的惯常搭配，可以用不同寻常的观察视角叙述，也可以打乱人们习惯的叙述顺序。",
+      "把作用写出来 手法让读者在原本可以一眼认出的事物上停留，注意到以往略过的形状、动作、关系或意义。",
+      "举例 “红杏枝头春意闹”把常用于声音或动作的“闹”用来写春意，读者因此重新体会花开繁盛的样子。"
+    ]
+  },
+  {
+    "id": "t8",
+    "type": "term",
+    "no": 8,
+    "q": "文学接受",
+    "points": [
+      "读者为主体",
+      "阅读",
+      "理解",
+      "鉴赏和评价",
+      "作品的审美具体化"
+    ],
+    "answer": [
+      "读者对文学作品进行阅读、理解、想象、鉴赏和评价的活动，也是作品的审美具体化过程。它以读者为主体，包含读者与作品的互动以及借作品同作者的交流。"
+    ],
+    "expanded": [
+      "写构成 文学接受包含读者与作品的双向互动，也包含读者以作品为媒介和作者进行的交流。",
+      "写过程 分析时可分为阅读准备、审美感受、审美评价。实际阅读中，形成判断之后也可能回读，再获得新的感受。",
+      "写作用 读者能实现和丰富作品的审美价值。作品中未明说的动机、情感或情节关系，也会给读者留下二度创造的空间。"
+    ]
+  },
+  {
+    "id": "t9",
+    "type": "term",
+    "no": 9,
+    "q": "文学消费",
+    "points": [
+      "获取",
+      "阅读和欣赏文学作品",
+      "物质消费与精神消费并存"
+    ],
+    "answer": [
+      "指在一定的社会文化和市场条件下，消费者取得、阅读和欣赏文学作品的社会行为。它既涉及获取作品或服务的物质方面，也涉及阅读、审美和精神满足。"
+    ],
+    "expanded": [
+      "两个方面 买纸质书或订阅电子章节涉及获得文学产品的物质方面。阅读内容、体验情感、获得审美满足属于精神方面。",
+      "与文学接受联记 文学消费的角度包括产品如何取得、使用以及市场条件。文学接受的角度着重解释作品怎样在阅读中得到理解和具体化。",
+      "联系第 10 章 读者的购买、订阅和评价会形成消费反馈，并影响平台推荐、出版和后续生产。"
+    ]
+  },
+  {
+    "id": "t10",
+    "type": "term",
+    "no": 10,
+    "q": "期待视野",
+    "points": [
+      "姚斯",
+      "阅读开始前",
+      "阅读经验与文体惯例等形成的预期框架"
+    ],
+    "answer": [
+      "接受美学家姚斯提出的概念，指读者进入阅读时，由既往阅读经验、文体惯例、文化背景和生活经验形成的预期框架。作品可以满足、改变或拓展这种预期。"
+    ],
+    "expanded": [
+      "来源 读者曾读过的作品、对某种体裁的认识、文化背景及个人生活经验，都会使读者在初读时产生预期。",
+      "怎样变化 作品可以顺应预期，也可以使读者重新认识这一类作品。预期与作品之间的差异，可以表现出作品的新颖程度。",
+      "举例 读者拿起侦探小说，通常期待谜案、线索和揭晓。如果小说故意留下结局，读者会调整对这类作品的预期。"
+    ]
+  },
+  {
+    "id": "t11",
+    "type": "term",
+    "no": 11,
+    "q": "二度创造",
+    "points": [
+      "阅读中的再创造",
+      "以文本为依据",
+      "重构形象",
+      "开掘意蕴"
+    ],
+    "answer": [
+      "读者在作家创作的基础上，依据文本线索，调动自己的经验、情感与想象，重构文学形象并开掘作品意蕴的创造性活动。"
+    ],
+    "expanded": [
+      "形象怎样重构 读者把文字暗示转化为可以想象的人物、情境和场景，未明说的细节可以依据线索补足。",
+      "意蕴怎样开掘 读者还会结合自身经验理解人物的命运、选择和社会关系。不同读者的理解可以各有侧重，并都能找到文本依据。",
+      "举例 读《祝福》时，可以依据祥林嫂的遭遇理解礼教压迫，也可以结合众人的反应体会鲁镇看客的冷漠。"
+    ]
+  },
+  {
+    "id": "t12",
+    "type": "term",
+    "no": 12,
+    "q": "空白",
+    "points": [
+      "伊瑟尔",
+      "文本未明说之处",
+      "召唤读者依线索连接和补充"
+    ],
+    "answer": [
+      "接受美学中指作品未加明说、留待读者连接或补充的不确定之处。伊瑟尔强调，空白能召唤读者依据上下文展开联想和推断，参与作品意义的具体化。"
+    ],
+    "expanded": [
+      "常见位置 可以是情节的省略、人物动机的隐去、场景转换之间缺少明确过渡，或叙述视角之间留下的关系。",
+      "有什么作用 读者得把分散线索放在一起，暂时提出一种理解，并随情节发展调整自己对人物或事件的推断。",
+      "举例 《天净沙·秋思》没有交代旅人的身份和往事。古道、瘦马、夕阳及“断肠”引导读者想象其长期漂泊的处境。"
+    ]
+  },
+  {
+    "id": "t13",
+    "type": "term",
+    "no": 13,
+    "q": "文学批评",
+    "points": [
+      "以阅读鉴赏为基础",
+      "文学作品及相关现象",
+      "分析阐释和价值评价"
+    ],
+    "answer": [
+      "在阅读和鉴赏的基础上，运用一定的理论、方法和价值尺度，对作品、作家及相关文学现象进行分析、阐释、判断和评价的活动。"
+    ],
+    "expanded": [
+      "写清怎么做 先从语言、结构、人物等细节中寻找依据，再用适当的方法解释作品，进一步判断其思想与艺术上的价值。",
+      "联系标准 美学和历史的观点要求同时考察作品的艺术表现及其产生的历史条件。具体批评中，可以看思想内涵与艺术形式。",
+      "举例 评论《孔乙己》时，可据反复出现的笑声与叙述者的观察说明作品如何在形式上呈现社会冷漠，再评价这一写法的作用。"
+    ]
+  },
+  {
+    "id": "s1",
+    "type": "short",
+    "no": 1,
+    "q": "结合具体实例论述文学理论的普遍性品格。",
+    "material": "",
+    "points": [
+      "具体作品",
+      "提炼共同规律",
+      "用其他作品验证"
+    ],
+    "chapter": "绪论第一部分",
+    "answer": [
+      "文学理论以具体文学经验为依据，通过概念、判断和推理，提炼能够解释多种文学现象的共同特性和规律。",
+      "例如，《孔乙己》把人物放在咸亨酒店的嘲笑与冷眼中，《骆驼祥子》让人物在城市底层谋生的困境中改变命运。两部作品都通过具体人物与其生活环境的关系揭示较广泛的社会现实，由此可理解文学典型中鲜明个性与社会概括相统一的规律。",
+      "从不同时代、不同作家的作品中抽象出的原理，可以反过来指导新的阅读，并在新的文学经验中接受检验。"
+    ]
+  },
+  {
+    "id": "s2",
+    "type": "short",
+    "no": 2,
+    "q": "简要论述文学理论的研究对象和性质。",
+    "material": "",
+    "points": [
+      "对象写四要素及其关系",
+      "性质写理论性",
+      "实践性",
+      "科学性",
+      "人文性"
+    ],
+    "chapter": "绪论第一部分",
+    "answer": [
+      "研究对象是文学活动及其普遍规律与特性。它考察社会生活、作家、作品和读者等要素之间的关系，涉及创作、作品、接受、批评以及文学的历史发展。",
+      "文学理论是文艺学中运用概念、判断和推理进行一般性研究的理论学科。实践性表现在取材于文学实践并能反过来指导它，科学性表现在有依据地、系统地揭示规律，人文性表现在关切人的情感、价值和精神生活。文学理论也具有开放性，会随着文学实践发展而更新。"
+    ]
+  },
+  {
+    "id": "s3",
+    "type": "short",
+    "no": 3,
+    "q": "文学作为社会意识形态有哪些主要特征？",
+    "material": "",
+    "points": [
+      "认识性",
+      "倾向性",
+      "实践性"
+    ],
+    "chapter": "第一章第一节",
+    "answer": [
+      "①认识性。文学以艺术形象把握社会生活，作品蕴含作家对现实及其内在联系的认识。",
+      "②倾向性。作家在选择材料、塑造形象和组织情节时，表现出一定的思想立场、情感态度和价值取向。倾向应同艺术真实统一。",
+      "③实践性。文学来自社会实践，经由创作与接受进入社会生活，并通过影响读者的认识、情感和价值观，对社会实践发挥作用。"
+    ]
+  },
+  {
+    "id": "s4",
+    "type": "short",
+    "no": 4,
+    "q": "简述语言在文学发生中的作用。",
+    "material": "",
+    "points": [
+      "劳动催生语言",
+      "语言使口头创作成为可能",
+      "表达与传承"
+    ],
+    "chapter": "第九章第一节",
+    "answer": [
+      "①共同劳动产生交流与协作的需要，也推动发音和思维能力发展，为语言形成准备条件。②语言使初民能够记忆、加工并表达生活经验与感情，提供了文学得以发生的基本媒介。③早期文学首先依靠口头语言，常和音乐、舞蹈、仪式结合，并借节奏、反复和口耳相传形成逐步稳定的表达。",
+      "例如《弹歌》用短促、有节奏的口语呈现制弓、射猎的过程，可同时说明劳动内容、口头表达与节奏形式之间的联系。"
+    ]
+  },
+  {
+    "id": "s5",
+    "type": "short",
+    "no": 5,
+    "q": "文学是语言的艺术，请结合语言的特性谈谈你对文学特征的理解。",
+    "material": "",
+    "points": [
+      "间接性",
+      "精神性",
+      "蕴藉性"
+    ],
+    "chapter": "第一章第三节",
+    "answer": [
+      "①间接性。读者通过语言符号和联想、想象，在心中构成形象。如从“枯藤老树昏鸦”想象秋日暮景。",
+      "②精神性。语言可以表现心理活动、细微情绪和抽象思考。马致远用“断肠人在天涯”，把眼前暮景和漂泊者的内在情绪连起来。",
+      "③蕴藉性。有限的文字可以通过意象、节奏和语境含蓄地传达言外之意。“小桥流水人家”与天涯行旅并置，还可以读出归乡愿望。"
+    ]
+  },
+  {
+    "id": "s6",
+    "type": "short",
+    "no": 6,
+    "q": "为什么说审美功能是文学最基本的功能？",
+    "material": "",
+    "points": [
+      "满足审美需要",
+      "其他功能也经由审美实现"
+    ],
+    "chapter": "第二章第二节",
+    "answer": [
+      "①文学是语言的审美艺术，通过形象、情感和艺术形式满足人的审美需要。审美功能直接体现了文学的性质。",
+      "②认识、教育和娱乐等功能常通过审美感受实现。读者先感到形象生动、情感真切，再由共鸣、想象和思考获得认识、启发与愉悦。这些功能往往在一次阅读中一起发生。",
+      "例如，读《孔乙己》时，读者通过叙述语气和反复出现的笑声感受人物的悲剧，也由此认识当时的社会冷漠，产生同情与反思。"
+    ]
+  },
+  {
+    "id": "s7",
+    "type": "short",
+    "no": 7,
+    "q": "简述作家与读者对文学价值的创造。",
+    "material": "",
+    "points": [
+      "作家赋予作品潜在价值",
+      "读者使价值实现并丰富"
+    ],
+    "chapter": "第二章第一节、第七章第三节",
+    "answer": [
+      "①作家从社会生活中选择有意义的素材，依据自己的经验、情感和价值判断加以提炼，以语言、形象和结构赋予作品认识、思想和审美价值。",
+      "②读者经由阅读、想象、体验和评价，使文本中潜在的意义和价值转化为实际的审美经验。不同读者还会依据文本发现新的意蕴，丰富作品在不同时代的意义。",
+      "例如鲁迅创造了祥林嫂的形象，读者既可从情节读到礼教对人物的压迫，也可结合鲁镇人对她的态度读出看客的冷漠。"
+    ]
+  },
+  {
+    "id": "s8",
+    "type": "short",
+    "no": 8,
+    "q": "谈及语言表达问题时，王国维在《人间词话》中曾说过如下一段话：\n请谈谈你对这段话的理解，并作具体论述。",
+    "material": "问“隔”与“不隔”之别，曰：陶谢之诗不隔，延年则稍隔矣。东坡之诗不隔，山谷则稍隔矣。“池塘生春草”“空梁落燕泥”等二句，妙处唯在不隔。词亦如是。即以一人一词论，如欧阳公《少年游》咏春草上半阕云：“阑干十二独凭春，晴碧远连云。二月三月，千里万里，行色苦愁人。”语语都在目前，便是不隔；至云“谢家池上，江淹浦畔”则隔矣。白石《翠楼吟》“此地宜有词仙，拥素云黄鹤，与君游戏。玉梯凝望久，叹芳草、萋萋千里”便是不隔；至“酒祓清愁，花消英气”则隔矣。",
+    "points": [
+      "判断标准",
+      "题中两组具体分析",
+      "语言呈现"
+    ],
+    "chapter": "第三章第一节",
+    "answer": [
+      "王国维从形象与情感能否在阅读中鲜明呈现来区分二者。“不隔”的语言让景物如在眼前、情感能够体会。“隔”的表达会因典故、替代语或抽象措辞而增加理解的距离。",
+      "“池塘生春草”“空梁落燕泥”用具体物象与动作使景可见。欧阳修笔下晴日草色连云和行人之愁，也容易让读者由景入情。“谢家池上，江淹浦畔”则需要先联想到谢灵运咏春草、江淹《别赋》的典故，才能把握其中的咏春与离愁。",
+      "姜夔写“玉梯凝望久”“萋萋千里”，有可想见的动作和远景。“酒祓清愁，花消英气”偏于抽象，画面较难直接呈现。可归结到文学创作的语言呈现，措辞的表现力决定读者能否真切进入作品情境。"
+    ]
+  },
+  {
+    "id": "s9",
+    "type": "short",
+    "no": 9,
+    "q": "简述当代文学生产与文学消费的关系变迁。",
+    "material": "",
+    "points": [
+      "关系更密切",
+      "消费反作用增强"
+    ],
+    "chapter": "第十章第一节",
+    "answer": [
+      "①两者联系日益密切。文化市场、出版机构和网络平台把创作、传播与消费连在一起。生产提供作品、塑造消费需求，消费通过购买、阅读和反馈影响作品的传播与再生产。",
+      "②消费对生产的反作用增强。在消费文化影响下，满足细分读者需求、获得市场回报成为制作与传播的重要考虑，生产的动力和目标呈现变化。比如网络小说连载时，平台数据与读者评论会影响选题、更新节奏和后续出版。",
+      "评价这种变化时，可补一句文学生产既是精神生产也是商品生产，应把社会效益放在首位，追求社会效益和经济效益相统一。"
+    ]
+  },
+  {
+    "id": "s10",
+    "type": "short",
+    "no": 10,
+    "q": "请结合下面这段话，分析艺术想象的特点：",
+    "material": "古人云：“形在江海之上，心存魏阙之下。”神思之谓也。文之思也，其神远矣，故寂然凝虑，思接千载；悄焉动容，视通万里；吟咏之间，吐纳珠玉之声；眉睫之前，卷舒风云之色；其思理之致乎。故思理为妙，神与物游。（〔南朝梁〕刘勰《文心雕龙·神思》）",
+    "points": [
+      "超越时空",
+      "形象与情感交织"
+    ],
+    "chapter": "第三章第二节",
+    "answer": [
+      "艺术想象是创作主体调动已有生活经验与记忆表象，经选择、加工与重新组合，创造艺术形象的心理过程。",
+      "①超越时空。“形在江海之上，心存魏阙之下”写身体所在与心所向相分离，“思接千载，视通万里”分别写想象贯通古今、跨越空间。",
+      "②形象与情感相交织。“悄焉动容”写情感被触动，“珠玉之声”“风云之色”写想象中活跃的感性形象。“神与物游”说明主体的情思随着物象展开，外物也因情感和想象而成为可用于创作的形象。"
+    ]
+  },
+  {
+    "id": "s11",
+    "type": "short",
+    "no": 11,
+    "q": "简述文学语言的基本特征。",
+    "material": "",
+    "points": [
+      "自指性",
+      "新异性",
+      "生命性",
+      "韵律性"
+    ],
+    "chapter": "第四章第一节",
+    "answer": [
+      "①自指性。文学语言在传达意义的同时，还让读者注意语言本身的组织和表达方式，诗歌尤其明显。②新异性。通过独特的搭配、修辞或句式，使熟悉的事物重新进入感受。",
+      "③生命性。语言能让人物、景物和情感活动显得鲜活，形成富有生命感的艺术世界。④韵律性。通过音调、节奏、反复、停顿或押韵形成音乐美。",
+      "如“红杏枝头春意闹”，一个“闹”字把繁盛的春景写得有声势、有活力，可用于说明新异性和生命性。"
+    ]
+  },
+  {
+    "id": "s12",
+    "type": "short",
+    "no": 12,
+    "q": "请简要陈述在文学接受过程当中读者与作品之间的双向互动关系",
+    "material": "",
+    "points": [
+      "作品规范并召唤读者",
+      "读者具体化并丰富作品"
+    ],
+    "chapter": "第七章第一节、第三节",
+    "answer": [
+      "①作品作用于读者。文本的语言、情节、形象和结构为阅读提供线索，也限定解释的范围。作品中的空白和未定之处又召唤读者联想、推断，使读者原有的期待视野发生调整。",
+      "②读者作用于作品。读者调动经验、情感和想象，依据线索填补空白、重构形象、开掘意蕴，进行二度创造，使作品的潜在审美价值在阅读中变为现实。",
+      "例如读“断肠人在天涯”时，读者可以想象旅人的经历和思念的对象，秋暮、古道与“天涯”等线索也为这种想象提供了依据。两向作用共同构成审美具体化。"
+    ]
+  }
+];
+</script>
+<script>
+const LETTERS = "ABCD";
+const BY_ID = new Map(QUESTIONS.map(q => [q.id, q]));
+const TOPICS = [...new Set(QUESTIONS.filter(q => q.topic).map(q => q.topic))];
+const TYPES = {
+  choice: {name: "选择题", action: "选择题刷题", icon: "选", detail: "单选与多选，提交后看解析。"},
+  term: {name: "名词解释", action: "名词解释背诵", icon: "释", detail: "先凭记忆回答，再核对必记关键词。"},
+  short: {name: "简答与材料", action: "简答与材料练习", icon: "答", detail: "先列答题提纲，再对照参考答案。"}
+};
+const PAGE_NAMES = {home:"复习首页",bank:"讲义题库",mistakes:"错题与收藏",notes:"易混考点",practice:"正在练习",summary:"本轮小结"};
+const STORE_KEY = "literary-theory-review-v1";
+const main = document.querySelector("#main");
+const copy = {choice:"选择题",term:"名词",short:"简答"};
+const empty = () => ({records:{}, stars:{}, run:null});
+let state = empty();
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+  if (saved?.records && saved?.stars) state = saved;
+} catch { showStorageError(); }
+let page = "home";
+let reviewFilter = "retry";
+let filters = {type:"all", topic:"all", query:""};
+let bankOffset = 24;
+let bankReturn = "bank";
+let selection = new Set();
+let revealed = false;
+let draft = "";
+let result = null;
+
+function showStorageError() {
+  document.querySelector("#storage-status").textContent = "当前浏览器无法保存进度";
+}
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch { showStorageError(); }
+}
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => (
+    {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]
+  ));
+}
+const x = escapeHTML;
+const byType = type => QUESTIONS.filter(q => q.type === type);
+const record = q => state.records[q.id];
+const status = q => record(q)?.status;
+const reviewItems = filter => QUESTIONS.filter(q => filter === "star" ? state.stars[q.id] : status(q) === "retry");
+const counted = q => q.type === "choice" && !q.uncertain && Boolean(record(q));
+const pct = (n, d) => d ? Math.round(n * 100 / d) : 0;
+const btn = (label, attrs, kind = "outline") => '<button type="button" class="btn btn-' + kind + '" ' + attrs + '>' + x(label) + '</button>';
+const pill = (label, kind = "") => '<span class="pill ' + kind + '">' + x(label) + '</span>';
+const heading = (title, body, action = "") => '<header class="page-head"><div><h1>' + x(title) + '</h1><p>' + x(body) + '</p></div>' + action + '</header>';
+const emptyPanel = (title, description, action = "") => '<div class="panel empty"><strong>' + x(title) + '</strong><p>' + x(description) + '</p>' + action + '</div>';
+const meter = (value) => '<div class="track" aria-hidden="true"><i style="width:' + value + '%"></i></div>';
+const itemLabel = q => q.type === "choice" ? "选择" : q.type === "term" ? "名词" : q.material ? "材料" : "简答";
+
+function homeView() {
+  const studied = QUESTIONS.filter(record).length;
+  const queue = reviewItems("retry").length;
+  const marked = reviewItems("star").length;
+  const objective = QUESTIONS.filter(counted);
+  const correct = objective.filter(q => status(q) === "mastered").length;
+  const primary = state.run ? btn("继续上次练习", 'data-action="resume"', "primary") : btn("开始 10 题速练", 'data-action="mixed"', "primary");
+  const secondary = state.run ? btn("开始 10 题速练", 'data-action="mixed"') : btn("查看讲义题库", 'data-page="bank"');
+  const cards = Object.entries(TYPES).map(([type, meta]) =>
+    '<button class="mode-card" type="button" data-mode="' + type + '"><span class="mode-icon" aria-hidden="true">' + meta.icon +
+    '</span><div><strong>' + meta.action + '</strong><small>' + byType(type).length + ' 题</small></div><p>' + meta.detail + '</p></button>'
+  ).join("");
+  const bars = Object.keys(TYPES).map(type => {
+    const items = byType(type);
+    const done = items.filter(record).length;
+    return '<div class="progress-row"><span>' + copy[type] + '</span>' + meter(pct(done,items.length)) + '<strong>' + done + '/' + items.length + '</strong></div>';
+  }).join("");
+  const topics = TOPICS.map(topic => {
+    const items = QUESTIONS.filter(q => q.topic === topic);
+    return '<button type="button" class="topic-row" data-topic="' + x(topic) + '"><strong>' + x(topic) + '</strong><small>' + items.filter(record).length + '/' + items.length + '</small></button>';
+  }).join("");
+  return '<section class="hero"><div class="hero-copy"><div class="hero-tag">马工程《文学理论》第二版</div><h1>文学理论复习室</h1>' +
+    '<p>讲义共 94 题。刷选择、背名词、练简答，错题随手回练。</p><div class="actions">' + primary + secondary +
+    '</div></div><div class="hero-art" aria-hidden="true"><span class="art-orbit"></span><span class="art-star">✦</span><span class="art-star second">✧</span><span class="art-book back"></span><span class="art-book middle"></span><span class="art-book front"><span>文学理论</span></span></div></section>' +
+    '<section class="section"><div class="section-head"><h2>按题型复习</h2></div><div class="mode-grid">' + cards + '</div></section>' +
+    '<div class="section dashboard-bottom"><section class="panel"><div class="section-head"><h2>复习进度</h2></div><div class="progress-content"><div class="ring" style="--fill:' +
+    pct(studied,QUESTIONS.length) + '%"><div><strong>' + pct(studied,QUESTIONS.length) + '%</strong><small>已练题目</small></div></div><div class="progress-rows">' + bars + '</div></div></section>' +
+    '<section class="panel"><div class="section-head"><h2>练习记录</h2>' + btn("查看记录", 'data-page="mistakes"', "text") + '</div>' +
+    '<div class="quick-lines"><p>待回练 <strong>' + queue + ' 题</strong>　收藏 <strong>' + marked + ' 题</strong></p><p>选择题最近正确率 <strong>' + (objective.length ? pct(correct,objective.length) + '%' : '—') + '</strong></p><p>最近正确率按每题最后一次提交计算，讲义参考题单列。</p></div></section></div>' +
+    '<section class="section"><div class="section-head"><h2>选择题专题</h2><p>按考点找题</p></div><div class="topic-grid">' + topics + '</div></section>';
+}
+
+function row(q) {
+  const tag = q.uncertain ? pill("讲义参考", "warn") : status(q) === "retry" ? pill(q.type === "choice" ? "待订正" : "待重背","bad") :
+    status(q) === "mastered" ? pill(q.type === "choice" ? "最近答对" : "已背出") : "";
+  return '<button class="bank-row" type="button" data-item="' + q.id + '"><span class="row-id">' + itemLabel(q) + ' ' + q.no + '</span><span class="row-title">' +
+    x(q.material ? q.q.split("\n")[0] : q.q) + (state.stars[q.id] ? ' <span aria-label="已收藏">★</span>' : '') + '</span>' + tag + '</button>';
+}
+function matches() {
+  const search = filters.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return QUESTIONS.filter(q => {
+    if (filters.type !== "all" && q.type !== filters.type) return false;
+    if (filters.topic === "ref" && !q.uncertain) return false;
+    if (filters.topic !== "all" && filters.topic !== "ref" && q.topic !== filters.topic) return false;
+    const hay = [q.no,q.q,q.topic,q.label,q.chapter,q.material,q.explanation,...(q.opts || q.points || []),...(q.answer || [])].join(" ").toLowerCase();
+    return search.every(word => hay.includes(word));
+  });
+}
+function bankView() {
+  const topicOptions = [["all","全部考点"],...TOPICS.map(topic => [topic,topic]),["ref","讲义参考题"]];
+  const typeOptions = [["all","全部题型"],...Object.entries(TYPES).map(([type,meta]) => [type,meta.name])];
+  const options = (data, current) => data.map(([value,name]) => '<option value="' + x(value) + '"' + (value === current ? " selected" : "") + '>' + x(name) + '</option>').join("");
+  return heading("讲义题库","用题号或关键词找题，也可以按题型和考点筛选。") +
+    '<div class="panel filter-panel"><div class="filters"><label class="search">搜索<input id="query" type="search" placeholder="如：陌生化、王夫之、51" value="' + x(filters.query) +
+    '"></label><label>题型<select id="type-filter">' + options(typeOptions,filters.type) + '</select></label><label>考点<select id="topic-filter"' +
+    (filters.type !== "choice" && filters.type !== "all" ? ' disabled' : '') + '>' + options(topicOptions,filters.topic) +
+    '</select></label></div><div class="actions"><span id="match-count" aria-live="polite"></span>' + btn("练习当前结果", 'data-action="filtered" id="filtered-start"',"primary") +
+    '</div></div><div id="bank-results"></div>';
+}
+function renderBankResults() {
+  const items = matches();
+  document.querySelector("#match-count").textContent = "共 " + items.length + " 题";
+  document.querySelector("#filtered-start").disabled = !items.length;
+  document.querySelector("#bank-results").innerHTML = items.length
+    ? '<div class="bank-list">' + items.slice(0,bankOffset).map(row).join("") + '</div>' +
+      (items.length > bankOffset ? '<div class="actions section">' + btn("再显示 " + Math.min(items.length-bankOffset,24) + " 题",'data-action="more"') + '</div>' : "")
+    : emptyPanel("没有匹配的题目","可以换个关键词或清除筛选。",btn("清除筛选",'data-action="clear-filter"'));
+}
+function mistakesView() {
+  const items = reviewItems(reviewFilter);
+  const queue = reviewItems("retry").length;
+  const stars = reviewItems("star").length;
+  const controls = '<div class="tabs">' +
+    btn("待回练 " + queue,'data-review="retry" aria-pressed="' + (reviewFilter === "retry") + '"') +
+    btn("收藏 " + stars,'data-review="star" aria-pressed="' + (reviewFilter === "star") + '"') + '</div>';
+  return heading("错题与收藏", "选择题答错，或把主观题标记为「还要背」，都会进入待回练。", items.length ? btn("练习本列表", 'data-action="review-start"', "primary") : "") +
+    controls + (items.length ? '<div class="bank-list section">' + items.map(row).join("") + '</div>' :
+    reviewFilter === "retry" ? emptyPanel("暂无待回练题目","复习时答错或标记「还要背」，就能在这里重练。",btn("开始 10 题速练",'data-action="mixed"',"primary")) :
+    emptyPanel("还没有收藏题目","打开一道题，使用题面上的「收藏」。",btn("打开讲义题库",'data-page="bank"')));
+}
+
+const NOTES = [
+  {title:"文学的三种性质",rows:[
+    ["社会意识形态","认识性、倾向性、实践性。关注文学如何认识、评价并参与社会生活。"],
+    ["审美艺术","情感性、形象性、超越性。关注文学如何以形象和情感形成审美体验。"],
+    ["语言艺术","间接性、精神性、蕴藉性。关注语言媒介如何塑造形象、表现精神活动并留下言外之意。"]
+  ], links:[["c15","选择 15"],["c20","选择 20"],["c21","选择 21"],["s5","简答 5"]]},
+  {title:"文学价值与文学功能",rows:[
+    ["潜在价值","作家选择、加工生活素材，通过语言形式和形象赋予作品价值。"],
+    ["价值实现","读者借助阅读、想象和评价，使作品价值显现并得到丰富。"],
+    ["四种基本功能","认识、教育、审美、娱乐。审美是最基本的功能。"]
+  ], links:[["c24","选择 24"],["s6","简答 6"],["s7","简答 7"]]},
+  {title:"创作环节、心理机制与风格",rows:[
+    ["创作环节","创作动因、艺术构思、语言呈现。语言呈现把构思成熟的艺术形象写出来。"],
+    ["心理机制","艺术想象以既有经验和表象为基础创造新形象。思接千载、视通万里体现想象超越时空。"],
+    ["风格的主体要素","看作家，记气质、趣味、才华、习惯。"],
+    ["风格的客体要素","看作品，记体裁、结构、修辞等形式，以及题材、主题等内容。"]
+  ], links:[["c31","选择 31"],["c43","选择 43"],["s10","材料 10"]]},
+  {title:"期待视野、空白、二度创造与视域融合",rows:[
+    ["期待视野","姚斯。读者带着既往经验和文体惯例进入阅读，形成对作品的预期。"],
+    ["空白","伊瑟尔。作品留待读者补充或连接之处，为参与留出空间。"],
+    ["二度创造","读者根据文字线索重构形象并开掘意蕴，是阅读中的创造性活动。"],
+    ["视域融合","伽达默尔。读者的理解与作品的历史视域发生对话，形成新的理解。"]
+  ], links:[["t10","期待视野"],["t12","空白"],["t11","二度创造"],["t1","视域融合"],["s12","简答 12"]]},
+  {title:"文学批评的类型、方法、文体与标准",rows:[
+    ["类型","看评价取向，如鉴赏型、认知型、功用型、新闻逸事型。"],
+    ["方法","看分析的着眼点。俄国形式主义关注作品形式，接受美学重视读者，文化研究关注社会文化条件。"],
+    ["文体","看评论写成什么形式，如以诗论诗、评点、随笔、评传、论文。"],
+    ["标准","看评价所依据的尺度。恩格斯提出美学观点与历史观点，具体评价常考查作品的思想和艺术。"]
+  ], links:[["c27","选择 27"],["c55","选择 55"],["c58","选择 58"],["c62","选择 62"]]}
+];
+function notesView() {
+  const cards = NOTES.map((note,index) => '<details class="panel"' + (index === 0 ? " open" : "") + '><summary>' + note.title +
+  '</summary><table><tbody>' + note.rows.map(([name,desc]) => '<tr><th scope="row">' + name + '</th><td>' + desc + '</td></tr>').join("") +
+  '</tbody></table><div class="actions">' + note.links.map(([id,label]) => btn(label,'data-item="' + id + '"')).join("") + '</div></details>').join("");
+  return heading("易混考点","先看概念之间的区别，再到原题里检验。") + '<div class="note-grid">' + cards +
+    '<details class="panel"><summary>讲义标星题及核对说明</summary><ul>' +
+    QUESTIONS.filter(q => q.uncertain).map(q => '<li>' + btn("选择 " + q.no,'data-item="' + q.id + '"',"text") + x(q.caveat) + '</li>').join("") +
+    '</ul></details></div>';
+}
+
+let singleRun = null;
+const currentRun = () => singleRun || state.run;
+const currentQuestion = () => BY_ID.get(currentRun()?.ids[currentRun()?.index]);
+
+function saveStep() {
+  if (!singleRun && state.run) {
+    state.run.step = {selection:[...selection], draft, revealed, result};
+    save();
+  }
+}
+function loadStep() {
+  const step = currentRun()?.step;
+  selection = new Set(step?.selection || []);
+  draft = step?.draft || "";
+  revealed = step?.revealed || false;
+  result = step?.result || null;
+}
+function start(items, label, returnPage = page, single = false) {
+  if (!items.length) return;
+  const run = {ids:items.map(q => q.id),index:0,label,returnPage,results:{}};
+  if (single) singleRun = run;
+  else {
+    singleRun = null;
+    state.run = run;
+    save();
+  }
+  loadStep();
+  navigate("practice");
+}
+function mixed() {
+  const pool = Object.entries({choice:6,term:2,short:2}).map(([type,count]) => {
+    const rank = q => status(q) === "retry" ? 0 : !record(q) ? 1 : 2;
+    const items = byType(type).map(q => ({q,tie:Math.random()}))
+      .sort((a,b) => rank(a.q)-rank(b.q) || a.tie-b.tie)
+      .slice(0,count).map(entry => entry.q);
+    return items;
+  });
+  const items = [];
+  for (let i = 0; i < 6; i++) pool.forEach(p => { if (p[i]) items.push(p[i]); });
+  start(items,"10 题速练");
+}
+function updateRecord(q, value) {
+  const run = currentRun();
+  result = value;
+  run.results[q.id] = value;
+  const attempts = (record(q)?.attempts || 0) + 1;
+  state.records[q.id] = {status:value, attempts};
+  saveStep();
+  save();
+}
+function advance() {
+  const run = currentRun();
+  run.index++;
+  delete run.step;
+  if (run.index >= run.ids.length) {
+    if (singleRun) singleRun = null;
+    else state.run = null;
+    save();
+    lastRun = run;
+    navigate("summary");
+    return;
+  }
+  loadStep();
+  save();
+  navigate("practice");
+}
+function submitChoice() {
+  const q = currentQuestion();
+  if (!q || q.type !== "choice" || !selection.size || result) return;
+  const correct = [...selection].sort().join("") === q.key;
+  updateRecord(q,q.uncertain ? "reference" : correct ? "mastered" : "retry");
+  render();
+  document.querySelector("#answer")?.focus({preventScroll:false});
+}
+function selectOption(letter) {
+  const q = currentQuestion();
+  if (!q || result) return;
+  if (selection.has(letter)) selection.delete(letter);
+  else {
+    if (q.key.length === 1) selection.clear();
+    selection.add(letter);
+  }
+  for (const button of main.querySelectorAll("[data-option]")) {
+    button.setAttribute("aria-pressed",String(selection.has(button.dataset.option)));
+  }
+  document.querySelector("#submit-choice").disabled = !selection.size;
+  saveStep();
+}
+
+function practiceView() {
+  const q = currentQuestion();
+  const run = currentRun();
+  const starred = Boolean(state.stars[q.id]);
+  const numeric = (run.index+1) + " / " + run.ids.length;
+  const tag = q.type === "choice" ? (q.key.length === 1 ? "单选" : "多选") : q.material ? "材料题" : TYPES[q.type].name;
+  const header = '<div class="practice-top">' + btn("返回" + PAGE_NAMES[run.returnPage], 'data-action="leave"') + '<strong>' + x(run.label) + '　' + numeric +
+    '</strong></div>' + meter(pct(run.index+1,run.ids.length));
+  const tools = '<div class="question-meta">' + pill(tag) + pill("讲义第 " + q.no + " 题","neutral") +
+    (q.chapter ? pill(q.chapter,"neutral") : q.topic ? pill(q.topic,"neutral") : "") + (q.uncertain ? pill("讲义参考题","warn") : "") +
+    '<div class="favorite">' + btn(starred ? "★ 已收藏" : "☆ 收藏",'data-action="star" id="star" aria-pressed="' + starred + '"') + '</div></div>';
+  const content = q.type === "choice" ? choiceContent(q) : subjectiveContent(q);
+  return '<div class="practice">' + header + '<section class="panel practice-card">' + tools + '<h1 class="question-title" id="current-q">' +
+    x(q.q) + '</h1>' + (q.material ? '<blockquote class="material">' + x(q.material) + '</blockquote>' : '') + content + '</section></div>';
+}
+function nextButton() {
+  const run = currentRun();
+  return btn(run.index+1 === run.ids.length ? "查看本轮小结" : "下一题", 'data-action="next"', "primary");
+}
+function choiceContent(q) {
+  const selected = [...selection].sort().join("");
+  const options = q.opts.map((option,index) => {
+    const letter = LETTERS[index];
+    const picked = selection.has(letter);
+    const marker = result && q.key.includes(letter) ? " correct" : result && picked ? " wrong" : "";
+    return '<button class="option' + marker + '" type="button" data-option="' + letter + '" aria-pressed="' + picked + '"' + (result ? " disabled" : "") + '><em>' + letter + '</em><span>' + x(option) + '</span></button>';
+  }).join("");
+  const statusText = q.uncertain ? "按讲义核对" : result === "mastered" ? "回答正确" : "这题已加入待回练";
+  return '<div class="options" role="group" aria-labelledby="current-q">' + options + '</div>' +
+    (result ? '<div class="answer" id="answer" tabindex="-1"><strong>' + statusText + '　' + (q.uncertain ? "讲义参考答案 " : "正确答案 ") +
+      q.key + '</strong><p>你的选择 ' + selected + '</p><p>' + x(q.explanation) + '</p>' + (q.caveat ? '<p class="caveat">' + x(q.caveat) + '</p>' : '') + '</div>' : '') +
+    '<div class="actions practice-actions"><div>' + (!result && q.key.length > 1 ? '<span class="form-label">选全后再提交。</span>' : '') +
+    '</div><div>' + (result ? nextButton() : btn("提交答案",'data-action="submit" id="submit-choice"' + (!selection.size ? ' disabled' : ''),"primary")) + '</div></div>';
+}
+function subjectiveContent(q) {
+  const examples = q.expanded ? '<details><summary>可选扩充与例子</summary><ol>' + q.expanded.map(point => '<li>' + x(point) + '</li>').join("") + '</ol></details>' : "";
+  const answer = '<div class="answer" id="answer" tabindex="-1"><strong>' + (q.type === "term" ? "必记关键词" : "答题得分点") +
+    '</strong><div class="keywords">' + q.points.map(point => pill(point)).join("") + '</div><strong>讲义参考答案</strong>' +
+    q.answer.map(para => '<p>' + x(para) + '</p>').join("") + examples + '</div>';
+  const self = '<div class="self-title">' + (result === "mastered" ? "已记录为已背出。" : result === "retry" ? "已加入待回练。" : "对照讲义后自评。") + '</div>';
+  return '<label class="form-label" for="draft">' + (q.type === "term" ? "先在脑中复述，也可以写下定义。" : "先写出提纲，材料题记得引用题中的词句。") +
+    '</label><textarea id="draft" placeholder="在这里默写，或口头复述后直接核对。"' + (result ? " readonly" : "") + '>' + x(draft) + '</textarea>' +
+    (revealed ? answer : '') + '<div class="actions practice-actions">' +
+    (revealed ? '<div>' + self + (result ? "" : btn("还要背",'data-rate="retry"')) + '</div><div>' +
+      (result ? nextButton() : btn("能背出来",'data-rate="mastered"',"primary")) + '</div>' :
+      '<div></div><div>' + btn("核对答案",'data-action="reveal"',"primary") + '</div>') + '</div>';
+}
+let lastRun = null;
+function summaryView() {
+  const run = lastRun;
+  const items = run.ids.map(id => BY_ID.get(id));
+  const retry = items.filter(q => run.results[q.id] === "retry");
+  const known = items.filter(q => run.results[q.id] === "mastered").length;
+  const refs = items.filter(q => run.results[q.id] === "reference").length;
+  return heading("本轮小结",run.label + "已完成，答题结果与自评已记录。") +
+    '<div class="stats-grid"><div class="stat-card"><strong>' + known + '</strong><span>答对或自评背出</span></div><div class="stat-card"><strong>' +
+    retry.length + '</strong><span>待回练</span></div><div class="stat-card"><strong>' + refs + '</strong><span>讲义参考题</span></div></div>' +
+    '<div class="actions section">' + (retry.length ? btn("重练本轮错题",'data-action="retry-round"',"primary") : "") +
+    btn("返回" + PAGE_NAMES[run.returnPage],'data-action="return-round"',retry.length ? "outline" : "primary") + '</div>' +
+    (retry.length ? '<section class="section"><div class="section-head"><h2>本轮需要回练</h2></div><div class="bank-list">' +
+    retry.map(row).join("") + '</div></section>' : "");
+}
+function navigate(next) {
+  if (next === "practice" && !currentQuestion()) next = "home";
+  page = next;
+  render();
+  window.scrollTo(0,0);
+  main.focus({preventScroll:true});
+}
+function render() {
+  document.querySelector("#location").textContent = PAGE_NAMES[page];
+  const active = page === "practice" ? currentRun().returnPage : page === "summary" ? lastRun.returnPage : page;
+  document.querySelectorAll(".nav button").forEach(button => {
+    if (button.dataset.page === active) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  });
+  const navCount = document.querySelector("#nav-count");
+  const count = reviewItems("retry").length;
+  navCount.textContent = count;
+  navCount.hidden = !count;
+  const view = {home:homeView,bank:bankView,mistakes:mistakesView,notes:notesView,practice:practiceView,summary:summaryView};
+  main.innerHTML = view[page]();
+  if (page === "bank") renderBankResults();
+}
+function actionable(action,button) {
+  switch (action) {
+    case "mixed": mixed(); break;
+    case "resume": singleRun = null; loadStep(); navigate("practice"); break;
+    case "more":
+      bankOffset += 24;
+      renderBankResults();
+      document.querySelector('[data-action="more"]')?.focus({preventScroll:true});
+      break;
+    case "clear-filter":
+      filters = {type:"all",topic:"all",query:""};
+      bankOffset = 24;
+      render();
+      document.querySelector("#query").focus();
+      break;
+    case "filtered": start(matches(),"题库练习"); break;
+    case "review-start": start(reviewItems(reviewFilter),reviewFilter === "star" ? "收藏回练" : "错题回练"); break;
+    case "retry-round":
+      start(lastRun.ids.filter(id => lastRun.results[id] === "retry").map(id => BY_ID.get(id)),"本轮错题",lastRun.returnPage);
+      break;
+    case "return-round": navigate(lastRun.returnPage); break;
+    case "leave": {
+      const target = currentRun().returnPage;
+      singleRun = null;
+      navigate(target);
+      break;
+    }
+    case "star": {
+      const id = currentQuestion().id;
+      if (state.stars[id]) delete state.stars[id];
+      else state.stars[id] = true;
+      button.setAttribute("aria-pressed",String(Boolean(state.stars[id])));
+      button.textContent = state.stars[id] ? "★ 已收藏" : "☆ 收藏";
+      save();
+      break;
+    }
+    case "submit": submitChoice(); break;
+    case "reveal":
+      revealed = true;
+      saveStep();
+      render();
+      document.querySelector("#answer").focus({preventScroll:false});
+      break;
+    case "next": if (result) advance(); break;
+  }
+}
+document.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  const d = button.dataset;
+  if (d.page) { singleRun = null; navigate(d.page); }
+  if (d.mode) start(byType(d.mode),TYPES[d.mode].action);
+  if (d.topic) {
+    filters = {type:"choice",topic:d.topic,query:""};
+    bankOffset = 24;
+    navigate("bank");
+  }
+  if (d.item) {
+    bankReturn = page === "summary" ? lastRun.returnPage : page;
+    start([BY_ID.get(d.item)],"单题练习",bankReturn,true);
+  }
+  if (d.review) { reviewFilter = d.review; render(); document.querySelector('[data-review="' + d.review + '"]').focus(); }
+  if (d.option) selectOption(d.option);
+  if (d.rate && revealed && !result) {
+    updateRecord(currentQuestion(),d.rate);
+    render();
+    document.querySelector('[data-action="next"]').focus({preventScroll:true});
+  }
+  if (d.action) actionable(d.action,button);
+});
+main.addEventListener("input", event => {
+  if (event.target.id === "query") {
+    filters.query = event.target.value;
+    bankOffset = 24;
+    renderBankResults();
+  }
+  if (event.target.id === "draft") {
+    draft = event.target.value;
+    saveStep();
+  }
+});
+main.addEventListener("change", event => {
+  if (event.target.id === "type-filter") {
+    filters.type = event.target.value;
+    if (filters.type !== "choice" && filters.type !== "all") filters.topic = "all";
+    bankOffset = 24;
+    render();
+    document.querySelector("#type-filter").focus();
+  }
+  if (event.target.id === "topic-filter") {
+    filters.topic = event.target.value;
+    bankOffset = 24;
+    renderBankResults();
+  }
+});
+main.addEventListener("keydown", event => {
+  if (page !== "practice" || event.target.matches("textarea,input,button,select") || event.altKey || event.metaKey || event.ctrlKey) return;
+  const q = currentQuestion();
+  const letter = event.key.toUpperCase();
+  if (!result && q.type === "choice" && q.opts[LETTERS.indexOf(letter)]) selectOption(letter);
+});
+if (state.run && (!Array.isArray(state.run.ids) || !BY_ID.has(state.run.ids[state.run.index]))) state.run = null;
+render();
+</script>
+</body>
+</html>
