@@ -178,6 +178,43 @@ textarea { resize: vertical; min-height: 112px; }
 .note-grid td { color: var(--muted); }
 .note-grid ul { padding-left: 22px; }
 .note-grid li + li { margin-top: 7px; }
+.exam-entry { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 16px 18px; }
+.exam-entry h2 { font-size: 19px; }
+.exam-entry p, .exam-card p { color: var(--muted); margin-top: 4px; font-size: 14px; }
+.choice-controls { position: sticky; bottom: 0; margin: 18px 0 -10px; z-index: 2; }
+.choice-controls > div { align-items: center; padding: 8px 0 max(8px, env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+.choice-controls .form-label { margin: 0 0 0 4px; align-self: center; }
+.feedback { background: #f7faf7; }
+.feedback.incorrect { border-color: #e8c2b9; }
+.feedback.ref { border-color: #e7d2b1; }
+.feedback-title, .option-note-title { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.feedback-title h2 { font-size: 19px; margin-right: 3px; }
+.feedback h3 { font-size: 16px; margin: 16px 0 6px; }
+.answer .option-notes { list-style: none; margin: 0; padding: 0; }
+.option-notes li { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; padding: 9px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+.option-notes li + li { margin-top: 6px; }
+.option-notes p { margin-top: 3px; }
+.letter-key { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; font-size: 13px; background: #e8f0ea; color: var(--green); }
+.option-note-title .pill { font-size: 12px; }
+.answer .source-line { margin-top: 13px; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.source-line a { color: var(--green); text-underline-offset: 3px; }
+.exam-layout { display: grid; grid-template-columns: minmax(0, 1fr) 291px; gap: 16px; align-items: start; max-width: 1140px; margin: 0 auto; }
+.exam-card { padding: 15px; min-width: 0; }
+.exam-card h2 { font-size: 19px; }
+.exam-card-link { display: none; }
+.score-detail { display: block; font-variant-numeric: tabular-nums; }
+.exam-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(42px,1fr)); gap: 5px; margin-top: 12px; }
+.exam-cell { min-height: 43px; min-width: 0; background: var(--surface); color: var(--ink); border: 1px solid #c9d9ce; border-radius: 8px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.exam-cell.filled { background: var(--mint); border-color: #a5c7b2; color: var(--deep); font-weight: 750; }
+.exam-cell[aria-current="true"] { outline: 2px solid var(--green); outline-offset: -2px; }
+.exam-controls, .exam-controls > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.exam-controls { justify-content: space-between; margin-top: 16px; }
+.exam-result-list { display: grid; gap: 8px; margin-top: 12px; }
+.exam-result-row { padding: 0 13px 10px; overflow-wrap: anywhere; }
+.exam-result-row summary { cursor: pointer; padding: 10px 0 0; }
+.exam-result-row summary > span:first-child { color: var(--muted); margin: 0 8px 0 3px; font-size: 14px; }
+.exam-result-row summary .pill { margin-left: 7px; }
+.exam-result-row .feedback { margin-top: 10px; }
 .option, .note-grid summary, .bank-row { touch-action: manipulation; overflow-wrap: anywhere; }
 .material { margin-inline: 0; overflow-wrap: anywhere; }
 .filters input, .filters select, textarea { font-size: 1rem; }
@@ -190,6 +227,8 @@ textarea { resize: vertical; min-height: 112px; }
   .hero { padding-inline: 29px; }
 }
 @media (max-width: 900px) {
+  .exam-layout { grid-template-columns: minmax(0,1fr); }
+  .exam-card-link { display: inline-flex; }
   .layout { display: block; }
   .sidebar { height: auto; top: auto; position: relative; border-right: 0; border-bottom: 1px solid var(--line); gap: 11px; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left)); }
   .brand { margin: 0; }
@@ -211,6 +250,11 @@ textarea { resize: vertical; min-height: 112px; }
   .nav button { font-size: 12px; }
 }
 @media (max-width: 540px) {
+  .nav button { padding-inline: 2px; gap: 3px; white-space: nowrap; }
+  .nav-symbol { width: 14px; }
+  .exam-entry { flex-direction: column; align-items: flex-start; }
+  .exam-cell { min-height: 44px; }
+  .feedback-title h2 { flex-basis: 100%; }
   .hero { min-height: 233px; padding: 20px 17px; }
   .hero-copy { width: 100%; }
   .hero h1 { width: fit-content; font-size: clamp(28px, 7vw, 35px); letter-spacing: .01em; }
@@ -284,7 +328,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "列宁《党的组织和党的出版物》。",
     "id": "c1",
     "type": "choice",
-    "topic": "绪论与文论"
+    "topic": "绪论与文论",
+    "optionNotes": [
+      "原文明确以千千万万劳动人民为服务对象。",
+      "马克思、恩格斯的著作，重点是历史唯物主义与意识形态批判。",
+      "同是列宁的著作，重点在革命组织与政治宣传，题句出自另一篇。",
+      "马克思的政治经济学著作，分析资本主义生产方式。"
+    ],
+    "handoutKey": "A",
+    "source": "列宁《党的组织和党的出版物》，《列宁全集》中译本第12卷",
+    "sourceUrl": "https://www.marxists.org/chinese/pdf/lenin/collectext/J52.pdf#page=120",
+    "sourceKind": "文献依据"
   },
   {
     "no": 2,
@@ -301,7 +355,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "毛泽东《在延安文艺座谈会上的讲话》。",
     "id": "c2",
     "type": "choice",
-    "topic": "绪论与文论"
+    "topic": "绪论与文论",
+    "optionNotes": [
+      "此文论述新民主主义文化，题中“唯一的源泉”这句话出自文艺座谈会讲话。",
+      "这篇讲话从文艺创作与人民生活的关系论证了这一命题。",
+      "此文分析事物矛盾的普遍性和特殊性，题句出处不同。",
+      "此文讨论认识与实践的关系，题句出处不同。"
+    ],
+    "handoutKey": "B",
+    "source": "毛泽东《在延安文艺座谈会上的讲话》；全国哲学社会科学工作办公室导读",
+    "sourceUrl": "https://www.nopss.gov.cn/GB/219470/18023806.html",
+    "sourceKind": "文献依据"
   },
   {
     "no": 3,
@@ -318,14 +382,24 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "社会生活、作家、作品、读者。",
     "id": "c3",
     "type": "choice",
-    "topic": "绪论与文论"
+    "topic": "绪论与文论",
+    "optionNotes": [
+      "作家从社会生活中取材，通过创作把素材转化为作品。",
+      "政治活动可能影响文学，但政治家并非“四要素”中的独立一项。",
+      "读者通过阅读、理解和评价进入文学活动。",
+      "作品承接作家创作和读者接受，是两者之间的媒介。"
+    ],
+    "handoutKey": "ACD",
+    "source": "高等教育出版社《文学理论》（第二版）绪论，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 4,
     "q": "毛泽东指出：“文艺作品中反映出来的生活却可以而且应该比普通的实际生活更高，更强烈，（　），因此就更带普遍性。”",
     "opts": [
       "更完美",
-      "更有集中性",
+      "更集中性",
       "更典型",
       "更理想"
     ],
@@ -335,7 +409,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "更高、更强烈、更有集中性、更典型、更理想。",
     "id": "c4",
     "type": "choice",
-    "topic": "绪论与文论"
+    "topic": "绪论与文论",
+    "optionNotes": [
+      "原文强调艺术概括，列举中没有“更完美”。",
+      "原文作“更集中性”，指选取、提炼并集中呈现生活素材。",
+      "原文列举了“更典型”，指具体形象体现有代表性的社会关系。",
+      "原文列举了“更理想”，与集中性、典型性共同说明艺术反映的特点。"
+    ],
+    "handoutKey": "BCD",
+    "source": "毛泽东《在延安文艺座谈会上的讲话》原文影印",
+    "sourceUrl": "https://raw.githubusercontent.com/banned-historical-archives/banned-historical-archives3/main/79da64b8-3433-4da6-9e03-61863d278909.pdf#page=79",
+    "sourceKind": "文献依据"
   },
   {
     "no": 5,
@@ -352,7 +436,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "人的本质力量的对象化。",
     "id": "c5",
     "type": "choice",
-    "topic": "绪论与文论"
+    "topic": "绪论与文论",
+    "optionNotes": [
+      "人的能力与创造性通过感性成果获得对象性的表现。",
+      "情感可以在作品中表现，这里问的是统摄各种能力的“本质力量”。",
+      "身体活动是人的实践的一部分，题干所引概念范围更广。",
+      "意志只是人的能力的一部分，原文使用的是“本质力量”。"
+    ],
+    "handoutKey": "A",
+    "source": "马克思《1844年经济学哲学手稿》，“私有财产和共产主义”",
+    "sourceUrl": "https://www.marxists.org/chinese/marx/marxist.org-chinese-marx-1844.htm",
+    "sourceKind": "文献依据"
   },
   {
     "no": 6,
@@ -369,7 +463,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "按照美的规律来建造。",
     "id": "c6",
     "type": "choice",
-    "topic": "绪论与文论"
+    "topic": "绪论与文论",
+    "optionNotes": [
+      "善可以是价值追求，题干考查马克思对人的创造方式的原表述。",
+      "真实是艺术追求之一，题干考查的是“美的规律”的原表述。",
+      "《1844年经济学哲学手稿》在讨论人的生产时明确使用这一表述。",
+      "爱可以是作品主题，这里问的是创作所遵循的审美规律。"
+    ],
+    "handoutKey": "C",
+    "source": "马克思《1844年经济学哲学手稿》，“异化劳动”",
+    "sourceUrl": "https://www.marxists.org/chinese/marx/marxist.org-chinese-marx-1844.htm",
+    "sourceKind": "文献依据"
   },
   {
     "no": 7,
@@ -386,7 +490,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "陆机《文赋》、刘勰《文心雕龙》、钟嵘《诗品》。",
     "id": "c7",
     "type": "choice",
-    "topic": "绪论与文论"
+    "topic": "绪论与文论",
+    "optionNotes": [
+      "陶潜以诗文创作著称，这里考列举的代表性文论家。",
+      "陆机《文赋》系统讨论创作过程、文体和表达。",
+      "刘勰《文心雕龙》系统论述文体、创作及批评。",
+      "钟嵘《诗品》及其序对诗歌源流、风格和评价有专门论述。"
+    ],
+    "handoutKey": "BCD",
+    "source": "《典论·论文》《文赋》《文心雕龙》《诗品》；高教社同版教材绪论",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "文献依据"
   },
   {
     "no": 8,
@@ -398,12 +512,23 @@ textarea { resize: vertical; min-height: 112px; }
       "康德"
     ],
     "key": "BCD",
-    "uncertain": false,
+    "uncertain": true,
     "label": "西方文论代表人物",
     "explanation": "亚里士多德、莱辛、康德是题中惯常列举的代表。",
     "id": "c8",
     "type": "choice",
-    "topic": "绪论与文论"
+    "topic": "绪论与文论",
+    "optionNotes": [
+      "苏格拉底在柏拉图《伊安篇》等对话中参与诗艺讨论，广义西方文论史不能用一句“不是代表”排除他。",
+      "《诗学》讨论模仿、情节、悲剧和净化，是古典诗学代表。",
+      "《拉奥孔》《汉堡剧评》讨论艺术媒介与戏剧。",
+      "《判断力批判》系统讨论审美判断、美与崇高。"
+    ],
+    "handoutKey": "BCD",
+    "caveat": "题干缺少范围限定。按讲义常用的三位代表复习时参考 BCD；苏格拉底的有关观点通过柏拉图等人的文本流传，题目不宜据此把 A 一概判错。",
+    "source": "亚里士多德《诗学》、莱辛《拉奥孔》、康德《判断力批判》；斯坦福哲学百科“柏拉图的美学”",
+    "sourceUrl": "https://plato.stanford.edu/archives/spr2026/entries/plato-aesthetics/",
+    "sourceKind": "核查线索"
   },
   {
     "no": 9,
@@ -420,7 +545,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "模仿、审美无功利、美的艺术。“诗缘情”见陆机《文赋》。",
     "id": "c9",
     "type": "choice",
-    "topic": "绪论与文论"
+    "topic": "绪论与文论",
+    "optionNotes": [
+      "模仿是柏拉图与亚里士多德等讨论艺术的核心概念。",
+      "康德讨论鉴赏判断的无利害性，即不以实际欲望或利益来判断美。",
+      "康德在《判断力批判》中专门讨论美的艺术及其与天才的关系。",
+      "“诗缘情”见陆机《文赋》，属于中国古代文论。"
+    ],
+    "handoutKey": "ABC",
+    "source": "亚里士多德《诗学》；康德《判断力批判》§2、§44；陆机《文赋》",
+    "sourceUrl": "https://ccj.pku.edu.cn/Article/DownLoad?id=271011501&type=ArticleFile#page=5",
+    "sourceKind": "文献依据"
   },
   {
     "no": 10,
@@ -437,7 +572,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "读者阅读和接受，使文学活动的过程得以完成。",
     "id": "c10",
     "type": "choice",
-    "topic": "绪论与文论"
+    "topic": "绪论与文论",
+    "optionNotes": [
+      "阅读和接受使文学作品进入实际的审美活动，主体是读者。",
+      "哲学家也可以是读者，题目问的是承担接受环节的通称。",
+      "批评者进行专门评价，普通读者同样参与接受。",
+      "伦理学家可以从道德角度解读作品，题干没有限定这一身份。"
+    ],
+    "handoutKey": "A",
+    "source": "高等教育出版社《文学理论》（第二版）绪论，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 11,
@@ -454,7 +599,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "概念、判断、推理。",
     "id": "c11",
     "type": "choice",
-    "topic": "绪论与文论"
+    "topic": "绪论与文论",
+    "optionNotes": [
+      "概念用于概括事物属性，如“典型”“文学接受”。",
+      "判断形成对文学现象的明确主张，如指出某种手法的作用。",
+      "情感是文学体验及研究对象之一，题干问理论论证的思维形式。",
+      "推理用于建立判断之间的逻辑联系并导出结论。"
+    ],
+    "handoutKey": "ABD",
+    "source": "高等教育出版社《文学理论》（第二版）绪论，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 12,
@@ -465,14 +620,24 @@ textarea { resize: vertical; min-height: 112px; }
       "思辨性",
       "对常识的批评"
     ],
-    "key": "ABCD",
-    "uncertain": true,
+    "key": "ACD",
+    "uncertain": false,
     "label": "卡勒论理论的特点",
-    "explanation": "跨学科、分析与思辨、批评常识、反思性。B 按题意理解。",
+    "explanation": "卡勒把理论概括为跨学科、分析且思辨、批评常识和具有反思性。原题 B 写作“分析和话语”，与原表述不同；“反思性”未设为选项。",
     "id": "c12",
     "type": "choice",
     "topic": "绪论与文论",
-    "caveat": "讲义按题意暂取 ABCD。卡勒的原表述为“分析与思辨”，题目把“分析和话语”与“思辨性”并列，措辞有出入。"
+    "optionNotes": [
+      "卡勒明确把跨学科性列为理论的特点。",
+      "牛津大学出版社原文列“分析性与思辨性”，没有把“分析和话语”列为这个特点。",
+      "“思辨性”对应原文 speculative，与分析性并列。",
+      "卡勒把挑战日常判断和习以为常的观念列为理论的特点。"
+    ],
+    "handoutKey": "ABCD",
+    "change": "讲义原列 ABCD，按卡勒原文订正为 ACD。",
+    "source": "乔纳森·卡勒《文学理论入门》第2版，第1章 What is theory?，牛津大学出版社",
+    "sourceUrl": "https://academic.oup.com/book/462/chapter-abstract/135242105",
+    "sourceKind": "文献依据"
   },
   {
     "no": 13,
@@ -489,7 +654,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "严羽《沧浪诗话》。",
     "id": "c13",
     "type": "choice",
-    "topic": "绪论与文论"
+    "topic": "绪论与文论",
+    "optionNotes": [
+      "皎然《诗式》讨论作诗体格、取境等；这段话属于严羽。",
+      "《二十四诗品》分类品评诗歌风格；“别材、别趣”不出自此书。",
+      "《沧浪诗话·诗辨》借“别材、别趣”强调诗有自身的审美规律。",
+      "王夫之《姜斋诗话》有关于兴、观的论述，与这里的原句不同。"
+    ],
+    "handoutKey": "C",
+    "source": "严羽《沧浪诗话·诗辨》；识典古籍所收原文",
+    "sourceUrl": "https://www.shidianguji.com/book/HY1022/chapter/1kuzvdeufecyi",
+    "sourceKind": "文献依据"
   },
   {
     "no": 14,
@@ -506,7 +681,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "燕卜荪用含混说明同一表达可能产生多种理解。",
     "id": "c14",
     "type": "choice",
-    "topic": "绪论与文论"
+    "topic": "绪论与文论",
+    "optionNotes": [
+      "《含混七型》以同一语言细节可以产生多种反应或理解为出发点。",
+      "韦勒克与沃伦合著《文学理论》，题引含混概念出自燕卜荪。",
+      "雅各布森的相关概念是诗性功能，关注表达本身。",
+      "索绪尔讨论语言符号的能指、所指以及语言系统。"
+    ],
+    "handoutKey": "A",
+    "source": "威廉·燕卜荪《含混七型》（Seven Types of Ambiguity），开篇定义",
+    "sourceUrl": "",
+    "sourceKind": "文献依据"
   },
   {
     "no": 15,
@@ -523,7 +708,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "情感性、形象性、超越性。",
     "id": "c15",
     "type": "choice",
-    "topic": "文学性质与功能"
+    "topic": "文学性质与功能",
+    "optionNotes": [
+      "文学以情感把握和表现生活，引发读者体验。",
+      "文学借人物、景物和情境等可感形象组织经验。",
+      "作品可以有思想内涵；教材第二节列的三条特征没有这一项。",
+      "文学通过想象和审美创造拓展日常经验与现实限制。"
+    ],
+    "handoutKey": "ABD",
+    "source": "高等教育出版社《文学理论》（第二版）第一章第二至三节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 16,
@@ -540,7 +735,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "王夫之谈“兴”与“观”的相互贯通。",
     "id": "c16",
     "type": "choice",
-    "topic": "文学性质与功能"
+    "topic": "文学性质与功能",
+    "optionNotes": [
+      "钟嵘《诗品序》讨论自然物候和人事变化如何感发诗情。",
+      "司空图《与李生论诗书》以“味外之旨”等讨论言外意味。",
+      "严羽《沧浪诗话》强调兴趣与别趣；题引语见王夫之。",
+      "《姜斋诗话》卷上把孔子的“兴、观、群、怨”贯通解释。"
+    ],
+    "handoutKey": "D",
+    "source": "王夫之《姜斋诗话》卷上",
+    "sourceUrl": "https://zh.wikisource.org/wiki/姜齋詩話",
+    "sourceKind": "文献依据"
   },
   {
     "no": 17,
@@ -557,7 +762,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "钟嵘《诗品序》，由四时物候与人事感发诗情。",
     "id": "c17",
     "type": "choice",
-    "topic": "文学性质与功能"
+    "topic": "文学性质与功能",
+    "optionNotes": [
+      "《诗大序》讨论诗志、诗情及教化作用，题中四时感发段落并非其文字。",
+      "钟嵘在序中由四时物候和人生遭遇说明诗如何感荡心灵。",
+      "这部著作分类品评诗歌风格，题中段落出自《诗品序》。",
+      "王夫之的诗论著作。和第 16 题的兴、观用语联记。"
+    ],
+    "handoutKey": "B",
+    "source": "钟嵘《诗品序》，“若乃春风春鸟”一段",
+    "sourceUrl": "https://zh.wikisource.org/wiki/詩品",
+    "sourceKind": "文献依据"
   },
   {
     "no": 18,
@@ -574,7 +789,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "刘勰《文心雕龙·隐秀》，以“隐”说明言外之意。",
     "id": "c18",
     "type": "choice",
-    "topic": "文学性质与功能"
+    "topic": "文学性质与功能",
+    "optionNotes": [
+      "钟嵘以《诗品》品评诗人及诗风；题中“隐”来自《文心雕龙》。",
+      "司空图也谈韵味和言外之旨，但题干所引“文外之重旨”并非他的定义。",
+      "刘勰《文心雕龙·隐秀》以“文外之重旨”界定“隐”。",
+      "皎然的代表诗论著作是《诗式》，题引定义见刘勰。"
+    ],
+    "handoutKey": "C",
+    "source": "刘勰《文心雕龙·隐秀》",
+    "sourceUrl": "https://zh.wikisource.org/wiki/文心雕龍/隱秀",
+    "sourceKind": "文献依据"
   },
   {
     "no": 19,
@@ -591,7 +816,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "严羽《沧浪诗话》，这道题考蕴藉性。",
     "id": "c19",
     "type": "choice",
-    "topic": "文学性质与功能"
+    "topic": "文学性质与功能",
+    "optionNotes": [
+      "陆机《文赋》提出“诗缘情而绮靡”。",
+      "曹丕《典论·论文》论“文以气为主”及文体差异。",
+      "严羽以空中之音、水中之月等比喻盛唐诗的兴趣，并说“言有尽而意无穷”。",
+      "刘勰《隐秀》用“文外之重旨”说明言外多重意蕴。"
+    ],
+    "handoutKey": "C",
+    "source": "严羽《沧浪诗话·诗辨》；识典古籍所收原文",
+    "sourceUrl": "https://www.shidianguji.com/book/HY1022/chapter/1kuzvdeufecyi",
+    "sourceKind": "文献依据"
   },
   {
     "no": 20,
@@ -608,7 +843,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "间接性、精神性、蕴藉性。",
     "id": "c20",
     "type": "choice",
-    "topic": "文学性质与功能"
+    "topic": "文学性质与功能",
+    "optionNotes": [
+      "形象性属于教材所列审美艺术特征。",
+      "超越性属于教材所列审美艺术特征。",
+      "精神性指语言能组织和表达较抽象的观念、心理过程与精神活动。",
+      "认识性属于教材所列社会意识形态特征。"
+    ],
+    "handoutKey": "C",
+    "source": "高等教育出版社《文学理论》（第二版）第一章，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 21,
@@ -625,7 +870,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "认识性、倾向性、实践性。",
     "id": "c21",
     "type": "choice",
-    "topic": "文学性质与功能"
+    "topic": "文学性质与功能",
+    "optionNotes": [
+      "作品以艺术方式反映社会生活，带有作家对现实的认识。",
+      "材料选择、人物塑造和叙述取向传达一定的立场与评价。",
+      "按教材分类，超越性列在“文学是审美的艺术”一节。",
+      "文学来自社会实践，并通过阅读、传播等环节作用于社会实践。"
+    ],
+    "handoutKey": "ABD",
+    "source": "高等教育出版社《文学理论》（第二版）第一章，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 22,
@@ -642,7 +897,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "向往赞美、暴露批判、崇敬礼赞、鄙弃唾斥。",
     "id": "c22",
     "type": "choice",
-    "topic": "文学性质与功能"
+    "topic": "文学性质与功能",
+    "optionNotes": [
+      "赞美会显露作家对美好生活或对象的积极情感。",
+      "厌恶与愤慨能借反讽、揭露等方式显现，同样属于情感表达。",
+      "对崇高精神的敬仰可以构成作品的情感基调。",
+      "鄙夷、蔑视等否定性的态度同样是一种情感反应。"
+    ],
+    "handoutKey": "ABCD",
+    "source": "高等教育出版社《文学理论》（第二版）第一章，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 23,
@@ -659,7 +924,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "以艺术的方式掌握世界。",
     "id": "c23",
     "type": "choice",
-    "topic": "文学性质与功能"
+    "topic": "文学性质与功能",
+    "optionNotes": [
+      "科学以概念、论证等方式认识世界，文学主要借艺术形象与语言。",
+      "文学可传达伦理倾向；这道题考文学掌握世界的方式。",
+      "文学借语言、形象、情感和想象来把握生活。",
+      "娱乐是文学的一项功能；掌握世界的基本方式仍是艺术的。"
+    ],
+    "handoutKey": "C",
+    "source": "马工程《文学理论》（第二版）第二章·文学价值及其生成（玉林师范学院公开样章）",
+    "sourceUrl": "https://rsc.ylu.edu.cn/uploads/20260106/1767712899728074927.pdf#page=11",
+    "sourceKind": "教材原文"
   },
   {
     "no": 24,
@@ -670,14 +945,24 @@ textarea { resize: vertical; min-height: 112px; }
       "读者的阅读和再创造",
       "时代和社会印记的影响"
     ],
-    "key": "ABCD",
+    "key": "ABC",
     "uncertain": true,
     "label": "文学价值的来源",
-    "explanation": "生活素材与时代条件、作家创造、读者接受共同关联价值。",
+    "explanation": "教材第二章把生活价值明确列作源泉，并区分作家创造与读者实现。时代和社会的影响，也可以从社会生活这一源头来理解。",
     "id": "c24",
     "type": "choice",
     "topic": "文学性质与功能",
-    "caveat": "讲义暂取 ABCD。素材和时代条件关联价值的形成，作家创造和读者接受关联价值的生成与实现。"
+    "optionNotes": [
+      "作家通过选择和加工材料把潜在的审美价值赋予作品。",
+      "教材明确把生活价值视为文学价值的客观源泉，素材是这一路径进入作品的基础。",
+      "读者通过阅读、理解和再创造实现并丰富作品的价值。",
+      "时代社会背景会形塑题材与接受，可归入社会生活的影响。教材相关段落没有把“时代和社会印记”并列为独立来源。"
+    ],
+    "handoutKey": "ABCD",
+    "caveat": "按教材明确列出的源泉及生成环节，参考 ABC。D 描述的是时代社会对作品的影响，广义可纳入社会生活的因素；题面没注明是否接受这种归类。",
+    "source": "马工程《文学理论》（第二版）第二章·文学价值及其生成（玉林师范学院公开样章）",
+    "sourceUrl": "https://rsc.ylu.edu.cn/uploads/20260106/1767712899728074927.pdf#page=10",
+    "sourceKind": "教材原文"
   },
   {
     "no": 25,
@@ -694,7 +979,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "认识、教育、审美、娱乐。",
     "id": "c25",
     "type": "choice",
-    "topic": "文学性质与功能"
+    "topic": "文学性质与功能",
+    "optionNotes": [
+      "作品使读者间接认识生活处境、情感和社会关系。",
+      "阅读能潜移默化地影响观念、态度与价值判断。",
+      "语言、形式和形象组织带来审美体验。",
+      "读者可从幽默、悬念或故事体验中获得愉悦与放松。"
+    ],
+    "handoutKey": "ABCD",
+    "source": "马工程《文学理论》（第二版）第二章·文学的功能（玉林师范学院公开样章）",
+    "sourceUrl": "https://rsc.ylu.edu.cn/uploads/20260106/1767712899728074927.pdf#page=21",
+    "sourceKind": "教材原文"
   },
   {
     "no": 26,
@@ -711,7 +1006,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "亚里士多德《诗学》，联想怜悯与恐惧。",
     "id": "c26",
     "type": "choice",
-    "topic": "文学性质与功能"
+    "topic": "文学性质与功能",
+    "optionNotes": [
+      "柏拉图在《理想国》等作品中警惕某些诗歌模仿对情感和城邦教育的影响。",
+      "《诗学》以怜悯和恐惧讨论悲剧的净化效果。",
+      "贺拉斯《诗艺》强调作品兼具教益和愉悦。",
+      "康德讨论审美判断的无利害性和崇高，题中净化概念来自《诗学》。"
+    ],
+    "handoutKey": "B",
+    "source": "亚里士多德《诗学》第6章；Internet Encyclopedia of Philosophy“Tragic Catharsis”",
+    "sourceUrl": "https://iep.utm.edu/aristotle-poetics/",
+    "sourceKind": "文献依据"
   },
   {
     "no": 27,
@@ -728,7 +1033,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "恩格斯，美学观点与历史观点。",
     "id": "c27",
     "type": "choice",
-    "topic": "文学性质与功能"
+    "topic": "文学性质与功能",
+    "optionNotes": [
+      "马克思也批评过拉萨尔的剧本，本题所问表述见恩格斯的信。",
+      "恩格斯在《致斐迪南·拉萨尔》中提出从美学、历史观点衡量作品。",
+      "列宁《党的组织和党的出版物》讨论文学事业的社会方向。",
+      "毛泽东在延安文艺座谈会讲话中讨论政治标准和艺术标准。"
+    ],
+    "handoutKey": "B",
+    "source": "恩格斯《致斐迪南·拉萨尔》，1859年5月18日",
+    "sourceUrl": "https://www.marxists.org/archive/marx/works/1859/letters/59_05_18.htm",
+    "sourceKind": "文献依据"
   },
   {
     "no": 28,
@@ -745,7 +1060,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "朱光潜，以长期酝酿解释突然出现的灵感。",
     "id": "c28",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "柏拉图《伊安篇》以神灵感发解释诗人创作，与题中的潜意识解释不同。",
+      "宗白华是中国美学家，题中这句用潜意识解释灵感的表述见朱光潜。",
+      "华兹华斯强调强烈情感的自然流露与宁静中的回忆。",
+      "朱光潜把灵感看作长久酝酿的内容突然进入意识。"
+    ],
+    "handoutKey": "D",
+    "source": "朱光潜谈灵感与潜意识，中国作家网刊载原文",
+    "sourceUrl": "https://www.chinawriter.com.cn/n1/2020/0319/c404033-31639141.html",
+    "sourceKind": "文献依据"
   },
   {
     "no": 29,
@@ -762,7 +1087,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "想象。抓住“表象”和“新形象”。",
     "id": "c29",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "直觉强调不经逐步推理而直接把握对象或关系。",
+      "虚构是创作对事实和经验进行创造性改造的方式，题干问心理过程的通称。",
+      "想象以已有表象为材料，通过重组产生新的形象。",
+      "构思是组织素材、形象与结构的创作环节，想象是其可用的心理机制。"
+    ],
+    "handoutKey": "C",
+    "source": "高等教育出版社《文学理论》（第二版）第三章，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 30,
@@ -779,7 +1114,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "作家把构思成熟的艺术形象用语言表达出来。",
     "id": "c30",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "艺术世界是作品诸形象和关系构成的整体；题干所指的直接表达对象是艺术形象。",
+      "作者把已构思的艺术形象用遣词、句式与叙述等转化为文本。",
+      "情节只是部分叙事作品的构成要素，诗歌等不必以情节为中心。",
+      "艺术体验是创作素材和心理基础，经构思形成艺术形象再诉诸语言。"
+    ],
+    "handoutKey": "B",
+    "source": "高等教育出版社《文学理论》（第二版）第三章，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 31,
@@ -796,7 +1141,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "创作动因、艺术构思、语言呈现。想象属于心理机制。",
     "id": "c31",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "艺术想象归入创作的心理机制，可贯穿多个环节。",
+      "创作动因解释作家因何发动、维持写作。",
+      "艺术构思把生活素材组织成形象与结构。",
+      "语言呈现把构思结果落实为可阅读文本。"
+    ],
+    "handoutKey": "BCD",
+    "source": "高等教育出版社《文学理论》（第二版）第三章，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 32,
@@ -813,7 +1168,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "思接千载、心游万仞、神与物游。“成竹于胸”侧重构思。",
     "id": "c32",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "“思接千载”形容艺术思维超越当下时间。",
+      "“心游万仞”符合想象超越空间的意思；《神思》的相应名句是“视通万里”。",
+      "“成竹于胸”偏重落笔之前整体形象已形成，主要指向构思成熟。",
+      "“神与物游”说明主体情思随物象展开，体现想象中的物我交感。"
+    ],
+    "handoutKey": "ABD",
+    "source": "刘勰《文心雕龙·神思》；同版教材第三章第二节",
+    "sourceUrl": "https://zh.wikisource.org/wiki/文心雕龍/神思",
+    "sourceKind": "文献依据"
   },
   {
     "no": 33,
@@ -830,7 +1195,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "甘为孺子牛、为生民立命、哀民生之多艰。",
     "id": "c33",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "鲁迅以甘做“孺子牛”表明为大众服务的态度。",
+      "“情变所孕”谈内在情感与创作，未表明以人民为中心的立场。",
+      "“为生民立命”把百姓的生存和精神安顿置于重心。",
+      "“哀民生之多艰”体现对民众困苦的关切。"
+    ],
+    "handoutKey": "ACD",
+    "source": "高等教育出版社《文学理论》（第二版）第三章，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 34,
@@ -847,7 +1222,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "日常语言，是文学语言加工的基础。",
     "id": "c34",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "文学语言经过艺术化处理，语言表达方式本身具有审美价值。",
+      "科学语言倾向于概念明确、表述精确，服务科学说明。",
+      "哲学语言较多运用抽象范畴和论证。",
+      "日常语言用于生活交往，在题干语境中强调自然、朴素。"
+    ],
+    "handoutKey": "D",
+    "source": "高等教育出版社《文学理论》（第二版）第四章第一至二节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 35,
@@ -864,7 +1249,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "诗歌，读者会明显注意到词序、节奏、音韵等形式。",
     "id": "c35",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "散文也有节奏和表达形式，教材的比较中诗歌最显著。",
+      "小说常以人物、叙事或情节为主要接受重心，诗歌的自指性更突出。",
+      "诗歌常依靠音韵、节奏、排列和陌生措辞使读者关注语言本身。",
+      "剧本语言还承担舞台行动和人物交流功能，并非此处最突出者。"
+    ],
+    "handoutKey": "C",
+    "source": "高等教育出版社《文学理论》（第二版）第四章第一至二节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 36,
@@ -881,7 +1276,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "恩格斯《致玛格丽特·哈克奈斯》。",
     "id": "c36",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "马克思的著作提供现实主义批评的思想背景，此句出自恩格斯的书信。",
+      "恩格斯在致玛格丽特·哈克奈斯的信中以此概括现实主义的一项要求。",
+      "巴尔扎克是恩格斯讨论现实主义时举出的作家，提出该概括的人是恩格斯。",
+      "狄更斯是英国现实主义作家，题引命题并非他的表述。"
+    ],
+    "handoutKey": "B",
+    "source": "恩格斯《致玛格丽特·哈克奈斯》，1888年4月",
+    "sourceUrl": "https://www.marxists.org/archive/marx/works/1888/letters/88_04_15.htm",
+    "sourceKind": "文献依据"
   },
   {
     "no": 37,
@@ -898,7 +1303,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "暗示性、哲理性、多义性。",
     "id": "c37",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "象征经常含蓄；按本题分类，独立的技术条目用“暗示性”表述。",
+      "借可感事物指向未直接说出的观念或意蕴。",
+      "文学象征常借具体形象表达对世界、人生等的理解。",
+      "同一文学象征常在作者、语境和读者解释之间形成多层含义。"
+    ],
+    "handoutKey": "BCD",
+    "source": "高等教育出版社《文学理论》（第二版）第四章第一至二节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 38,
@@ -915,7 +1330,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "刘勰《文心雕龙·神思》。",
     "id": "c38",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "《艺概》由清代刘熙载撰写；题句出自刘勰的著作。",
+      "见《文心雕龙·神思》，将文学构思比作匠人运斧。",
+      "《诗辨》通常指严羽《沧浪诗话》的篇章，与题句出处不同。",
+      "《鹤林玉露》是宋代罗大经的笔记著作。"
+    ],
+    "handoutKey": "B",
+    "source": "刘勰《文心雕龙·神思》；四部丛刊本卷六",
+    "sourceUrl": "https://zh.wikisource.org/wiki/文心雕龍_(四部叢刊本)/卷之六",
+    "sourceKind": "文献依据"
   },
   {
     "no": 39,
@@ -932,7 +1357,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "马克思。和第 5、6 题联记。",
     "id": "c39",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "黑格尔是手稿批判和讨论的重要对象，并非这部手稿的作者。",
+      "尼采的著作包括《悲剧的诞生》，出生于 1844 年，不是手稿作者。",
+      "马克思在 1844 年撰写这批经济学与哲学手稿。",
+      "福柯是二十世纪思想家，代表作有《词与物》等。"
+    ],
+    "handoutKey": "C",
+    "source": "马克思《1844年经济学哲学手稿》",
+    "sourceUrl": "https://www.marxists.org/chinese/marx/marxist.org-chinese-marx-1844.htm",
+    "sourceKind": "文献依据"
   },
   {
     "no": 40,
@@ -949,7 +1384,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "《典论·论文》“四科八体”。",
     "id": "c40",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "《典论·论文》把奏议、书论、铭诔、诗赋合为四组、八体。",
+      "“四分法”通常指按诗歌、小说、散文、戏剧等给文学体裁分类。",
+      "文笔之辨是另一条中国古代文体论问题，不能替换曹丕的四组八体。",
+      "“三分法”通常把文学分为叙事、抒情、戏剧三大类。"
+    ],
+    "handoutKey": "A",
+    "source": "曹丕《典论·论文》；《中国古代文体学范畴的理论谱系》",
+    "sourceUrl": "https://ccj.pku.edu.cn/Article/DownLoad?id=271011501&type=ArticleFile#page=5",
+    "sourceKind": "文献依据"
   },
   {
     "no": 41,
@@ -963,11 +1408,21 @@ textarea { resize: vertical; min-height: 112px; }
     "key": "A",
     "uncertain": true,
     "label": "文体手段的深入研究",
-    "explanation": "优先考虑俄国形式主义，着眼于构成作品的具体艺术手法。",
+    "explanation": "俄国形式主义研究艺术手法，新批评细读文本，两种方法都有重视形式的一面。",
     "id": "c41",
     "type": "choice",
     "topic": "创作与作品",
-    "caveat": "讲义暂取 A。题干侧重具体文体手段，英美新批评也重视语言细读，教材原句有待核实。"
+    "optionNotes": [
+      "形式主义把语言技巧和艺术手法视为研究中心，与题中“具体文体手段”相符。",
+      "英美新批评也逐字细读含混、反讽与悖论，题面这半句也能描述它。",
+      "结构主义重视系统、结构和规则，单凭这段话不能定位为它。",
+      "法兰克福学派的常见关注点是文化工业、意识形态与社会批判。"
+    ],
+    "handoutKey": "A",
+    "caveat": "暂取 A。形式主义集中研究具体手法，英美新批评也细读语言技巧；未找到与题干整句相同的教材正文供核对。",
+    "source": "同版教材第五章第一节；什克洛夫斯基《作为手法的艺术》与新批评的文本细读仅用于比较",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "no": 42,
@@ -984,7 +1439,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "作家的个人气质、审美趣味、艺术才华、写作习惯。",
     "id": "c42",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "气质影响作家对事物的敏感度和情感基调。",
+      "审美趣味影响作家选取的题材和偏爱的形式。",
+      "艺术才华关系到创造、驾驭语言和组织形象的能力。",
+      "重复形成的写作习惯可以塑造稳定的表达面貌。"
+    ],
+    "handoutKey": "ABCD",
+    "source": "高等教育出版社《文学理论》（第二版）第六章第一节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 43,
@@ -1001,7 +1466,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "作品自身的形式与内容要素，如体裁、结构、题材、主题。",
     "id": "c43",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "主体要素关注作者的气质、趣味、才华和习惯，题干列举的都是作品层面。",
+      "题目列举的是作为客体的作品形式与内容，因此选客体要素。",
+      "外部因素通常是时代、地域或社会环境，题干没有列这类条件。",
+      "“内部因素”在其他分类下可能成立，本题采用“主体／客体”的明确术语。"
+    ],
+    "handoutKey": "B",
+    "source": "高等教育出版社《文学理论》（第二版）第六章第一节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 44,
@@ -1018,7 +1493,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "关键词是“作家养成”。和第 42、43 题联记。",
     "id": "c44",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "题干围绕作家本人在实践中养成的稳定禀赋与习惯。",
+      "客体要素是作品本身的体裁、结构、主题等。",
+      "外部因素指时代、地域和社会文化等外部条件。",
+      "“内部因素”较宽泛，本题对应教材所用主体与客体的区分。"
+    ],
+    "handoutKey": "A",
+    "source": "高等教育出版社《文学理论》（第二版）第六章第一节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 45,
@@ -1034,14 +1519,23 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "艺术修养、阅读经验和创作经历均能促进文学接受。",
     "id": "c45",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "文学艺术修养直接影响读者辨析体裁和体会形式的能力。",
+      "创作经历可增加对叙述、修辞和构思的实践理解，属于广义素养储备。",
+      "阅读经历积累可用于比较的文学经验，构成阅读准备的一部分。"
+    ],
+    "handoutKey": "ABC",
+    "source": "高等教育出版社《文学理论》（第二版）第七章第二至三节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 46,
     "q": "文学语言的共通性体现在（　）等方面。",
     "opts": [
       "具有普遍的抽象性",
-      "具有约定俗称的特征",
+      "具有约定俗成的特征",
       "与社会生活有着密切的联系",
       "具有稳定性、集体性和时间的继承性"
     ],
@@ -1051,7 +1545,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "抽象概括、约定俗成、与社会生活相连、集体习用和历史传承。题面写作“约定俗称”。",
     "id": "c46",
     "type": "choice",
-    "topic": "创作与作品"
+    "topic": "创作与作品",
+    "optionNotes": [
+      "共同可理解的抽象概括给不同读者提供重建形象的符号基础。",
+      "规范写法是“约定俗成”。共同遵循语言约定使沟通成为可能。",
+      "共享的社会生活为词语、意象和指称提供可交流的经验。",
+      "语言由群体长期使用和传承，为跨个体、跨时期理解提供相对稳定的基础。"
+    ],
+    "handoutKey": "ABCD",
+    "source": "高等教育出版社《文学理论》（第二版）第七章第二至三节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 47,
@@ -1068,7 +1572,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "分析时可分阅读准备、审美感受、审美评价，实际相互交织。",
     "id": "c47",
     "type": "choice",
-    "topic": "文学接受"
+    "topic": "文学接受",
+    "optionNotes": [
+      "阅读阶段可以分析地分列，实际活动并非必须完成一个阶段才开始下一个。",
+      "理解、感受和价值判断常在阅读中相互作用。",
+      "读者可以在阅读初期已有判断，也可以因评价而反过来重读，故难分绝对先后。",
+      "三个阶段在接受过程中存在往返与反馈，不是相互隔绝。"
+    ],
+    "handoutKey": "BC",
+    "source": "高等教育出版社《文学理论》（第二版）第七章第一至三节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 48,
@@ -1085,7 +1599,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "作品作为物已存在，其审美现实性与价值有待读者实现。",
     "id": "c48",
     "type": "choice",
-    "topic": "文学接受"
+    "topic": "文学接受",
+    "optionNotes": [
+      "此处的现实性指作品的审美意义在阅读中实现；未接受时该实现尚未发生。",
+      "未阅读的文字文本仍有物质载体和客观存在。",
+      "潜在价值已经有文本基础，读者获取的实际审美价值还有待生成。",
+      "“沉睡”形容文本潜在价值等待阅读去实现，并非评价作品优劣。"
+    ],
+    "handoutKey": "ABD",
+    "source": "高等教育出版社《文学理论》（第二版）第七章第一至三节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 49,
@@ -1096,14 +1620,24 @@ textarea { resize: vertical; min-height: 112px; }
       "促进读者素养的提高",
       "为新一轮的审美感受和审美评价奠定基础"
     ],
-    "key": "ABCD",
+    "key": "ABD",
     "uncertain": true,
     "label": "审美评价的作用",
-    "explanation": "反馈于审美感受，提升鉴赏能力与素养，为后续接受打基础。",
+    "explanation": "审美评价反馈于审美感受，训练鉴赏判断能力，并为下一轮阅读和评价积累经验。",
     "id": "c49",
     "type": "choice",
     "topic": "文学接受",
-    "caveat": "讲义暂取 ABCD，把“读者素养”按广义效果计入。"
+    "optionNotes": [
+      "审美评价会让读者回看作品，修正原来的感受。",
+      "反复比较与评价可以提升鉴赏、辨别和判断的能力。",
+      "广义上评价有助素养提高；若题目要列直接作用，这一项与审美能力提高部分重叠。",
+      "已有评价可积累为经验，成为新一轮感受和评价的起点。"
+    ],
+    "handoutKey": "ABCD",
+    "caveat": "按直接作用参考 ABD；“提升读者素养”范围较宽，可包含 B，也可能作为评价的间接效果。未找到同版教材的确切枚举。",
+    "source": "高等教育出版社《文学理论》（第二版）第七章第一至三节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "no": 50,
@@ -1121,7 +1655,17 @@ textarea { resize: vertical; min-height: 112px; }
     "id": "c50",
     "type": "choice",
     "topic": "文学接受",
-    "caveat": "讲义暂取 BCD。题干关注具体关系形态，“互动关系”可统摄这些形态。"
+    "optionNotes": [
+      "“互动关系”是作者与读者联系的宽泛概括；若问列举的历史形态，通常取下面三项。",
+      "现代传播中作者与读者可能互不相识，呈现一定疏离。",
+      "中国古典文论常借“知音”表现理想的作家与读者关系。",
+      "网络等环境下，读者反馈、参与写作，作者与读者分工有时变得模糊。"
+    ],
+    "handoutKey": "BCD",
+    "caveat": "按题干问到的具体历史形态参考 BCD；A 是各种关系均可能表现出的整体互动，题干未说明是否把它也计为一项。",
+    "source": "高等教育出版社《文学理论》（第二版）第七章第一至三节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "no": 51,
@@ -1134,10 +1678,19 @@ textarea { resize: vertical; min-height: 112px; }
     "key": "A",
     "uncertain": false,
     "label": "作品对读者发出召唤",
-    "explanation": "伊瑟尔的“召唤结构”，文本邀请读者参与意义生成。",
+    "explanation": "伊瑟尔把文本的不确定之处看作召唤读者参与的结构。隐含读者是文本预设的阅读角色，与“最理想的读者”不是同一个概念。",
     "id": "c51",
     "type": "choice",
-    "topic": "文学接受"
+    "topic": "文学接受",
+    "optionNotes": [
+      "伊瑟尔指出文本留有空白和未定性，邀请读者参与意义形成。",
+      "“相似结构”并非此处接受美学的专门术语。",
+      "语义近似，但常用术语是“召唤结构”或“文本的召唤结构”。"
+    ],
+    "handoutKey": "A",
+    "source": "伊瑟尔《文本的召唤结构》《阅读活动》；同版教材第七章",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "文献依据"
   },
   {
     "no": 52,
@@ -1154,7 +1707,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "以语言文字为媒介，都是有情之人。",
     "id": "c52",
     "type": "choice",
-    "topic": "文学接受"
+    "topic": "文学接受",
+    "optionNotes": [
+      "作者借语言写作，读者借语言理解，两者通过文本联系。",
+      "作者和读者的文学经验有差异；丰富素养不是成为读者的前提。",
+      "题目强调文学交往中的创作和接受主体都能体验、回应情感。",
+      "评价能力和专门批评能力各有差异，阅读文学无需都成为批评家。"
+    ],
+    "handoutKey": "AC",
+    "source": "高等教育出版社《文学理论》（第二版）第七章第一至三节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 53,
@@ -1171,7 +1734,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "审美、娱乐、求知、受教、借鉴、批评，也有从众与替代性满足。",
     "id": "c53",
     "type": "choice",
-    "topic": "文学接受"
+    "topic": "文学接受",
+    "optionNotes": [
+      "读者会为审美体验、愉悦与消遣而读。",
+      "读者也可以希望了解社会人生、获得启发。",
+      "创作者或评论者可为借鉴技法、分析评价而读。",
+      "跟随社会阅读风潮、借故事想象间接满足愿望，也可能驱动阅读。"
+    ],
+    "handoutKey": "ABCD",
+    "source": "高等教育出版社《文学理论》（第二版）第七章第一至三节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 54,
@@ -1188,7 +1761,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "连接新旧经验与作品、联系文学史、比较作品并检验价值。",
     "id": "c54",
     "type": "choice",
-    "topic": "文学接受"
+    "topic": "文学接受",
+    "optionNotes": [
+      "读者拿既有期待与新作品对话，使新旧经验联系起来。",
+      "接受史会把作品的意义及价值放回文学史中定位。",
+      "读者常通过与同类旧作比较感受新作品创新之处。",
+      "读者及批评界会在传播、重读和评价中检验作品的价值。"
+    ],
+    "handoutKey": "ABCD",
+    "source": "高等教育出版社《文学理论》（第二版）第七章第一至三节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 55,
@@ -1205,7 +1788,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "鉴赏、认知、功用、新闻逸事。文化批评是该章所列方法。",
     "id": "c55",
     "type": "choice",
-    "topic": "文学批评"
+    "topic": "文学批评",
+    "optionNotes": [
+      "鉴赏型的着眼点是体味、描述、阐释作品的审美特质。",
+      "文化批评从文化语境与权力等切入，属于方法范畴；大纲所列类型没有“文化型”。",
+      "新闻逸事型从作家、作品相关事实、新闻和逸事组织评论。",
+      "功用型着眼于作品对社会、读者或价值观的实际作用。"
+    ],
+    "handoutKey": "ACD",
+    "source": "中南财经政法大学 2025 年硕士自命题大纲，文学理论部分第38页；同版教材第八章第二节",
+    "sourceUrl": "https://yjsy.zuel.edu.cn/_upload/article/files/cb/c6/09aa0fd54154a5ffa910cf5e72d2/848fe9ee-171d-4e72-a848-e7706ae89572.pdf#page=41",
+    "sourceKind": "文献依据"
   },
   {
     "no": 56,
@@ -1222,7 +1815,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "作品的形式组织，包括文体、语言、手法和结构。",
     "id": "c56",
     "type": "choice",
-    "topic": "文学批评"
+    "topic": "文学批评",
+    "optionNotes": [
+      "形式主义研究体裁或文体赖以成立的形式惯例。",
+      "研究作品怎样组织语言，尤其是诗性表达及其修辞。",
+      "什克洛夫斯基等把陌生化等艺术手法置于分析中心。",
+      "形式分析还关注情节编排、分段、重复与叙事结构。"
+    ],
+    "handoutKey": "ABCD",
+    "source": "什克洛夫斯基《作为手法的艺术》；同版教材第八章第二节",
+    "sourceUrl": "",
+    "sourceKind": "文献依据"
   },
   {
     "no": 57,
@@ -1231,7 +1834,7 @@ textarea { resize: vertical; min-height: 112px; }
       "艺术界",
       "想象界",
       "象征界",
-      "现实界"
+      "实在界（题面原作“现实界”）"
     ],
     "key": "BCD",
     "uncertain": false,
@@ -1239,7 +1842,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "想象界、象征界、现实界（亦译实在界）。",
     "id": "c57",
     "type": "choice",
-    "topic": "文学批评"
+    "topic": "文学批评",
+    "optionNotes": [
+      "拉康经典三界中没有“艺术界”。",
+      "想象界涉及图像、认同和镜像经验。",
+      "象征界涉及语言、符号与社会秩序。",
+      "对应 the Real，更常译为“实在界”，并非现实生活的同义词。"
+    ],
+    "handoutKey": "BCD",
+    "source": "斯坦福哲学百科“Jacques Lacan”，三界条目",
+    "sourceUrl": "https://plato.stanford.edu/entries/lacan/",
+    "sourceKind": "文献依据"
   },
   {
     "no": 58,
@@ -1251,12 +1864,23 @@ textarea { resize: vertical; min-height: 112px; }
       "评传式"
     ],
     "key": "ABD",
-    "uncertain": false,
+    "uncertain": true,
     "label": "教材列出的批评文体",
-    "explanation": "以诗论诗、评点、评传，另有序跋、随笔、论文。",
+    "explanation": "依讲义文体分类，题中的以诗论诗、评点和评传分别对应评价写作的三种组织形式。",
     "id": "c58",
     "type": "choice",
-    "topic": "文学批评"
+    "topic": "文学批评",
+    "optionNotes": [
+      "用诗歌形式评价诗歌，如传统的论诗绝句，可归为以诗论诗式。",
+      "评点适合随文本逐段逐句批注、评论。",
+      "散文可作为评论的写法；按本题所据的窄分类，更常具体列“序跋”“随笔”等名称。",
+      "评传将作家的生平叙述和对其创作的评价结合起来。"
+    ],
+    "handoutKey": "ABD",
+    "caveat": "按讲义所用文体分类参考 ABD。“散文式”可广义涵盖某些随笔、序跋等评论形式，公开大纲未给出该题的逐项标准。",
+    "source": "同版教材第八章第三节；高校考试大纲确认文体考查范围",
+    "sourceUrl": "https://yjsy.zuel.edu.cn/_upload/article/files/cb/c6/09aa0fd54154a5ffa910cf5e72d2/848fe9ee-171d-4e72-a848-e7706ae89572.pdf#page=41",
+    "sourceKind": "核查线索"
   },
   {
     "no": 59,
@@ -1273,7 +1897,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "英美新批评、俄国形式主义、法国结构主义。",
     "id": "c59",
     "type": "choice",
-    "topic": "文学批评"
+    "topic": "文学批评",
+    "optionNotes": [
+      "新批评着重细读文本中的反讽、悖论、张力等。",
+      "形式主义把使作品成为文学的形式手法放在中心。",
+      "文学结构主义关注文本符号系统与叙事结构。",
+      "文化研究常把文本置于社会权力、媒介和文化生产条件中。"
+    ],
+    "handoutKey": "ABC",
+    "source": "高等教育出版社《文学理论》（第二版）第八章，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 60,
@@ -1290,7 +1924,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "德里达、保罗·德曼、希利斯·米勒。理查兹关联新批评。",
     "id": "c60",
     "type": "choice",
-    "topic": "文学批评"
+    "topic": "文学批评",
+    "optionNotes": [
+      "德里达提出解构，讨论意义生成和文本中不稳定的对立结构。",
+      "保罗·德曼把解构性阅读用于修辞与文学批评。",
+      "希利斯·米勒是美国文学解构批评的重要代表。",
+      "理查兹以《实用批评》等著作影响英美新批评，属于较早的细读传统。"
+    ],
+    "handoutKey": "ABC",
+    "source": "高等教育出版社《文学理论》（第二版）第八章，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 61,
@@ -1304,11 +1948,21 @@ textarea { resize: vertical; min-height: 112px; }
     "key": "C",
     "uncertain": true,
     "label": "批评标准的总称",
-    "explanation": "用于判断文学现象的价值。思想标准和艺术标准是具体尺度。",
+    "explanation": "批评用价值尺度评价文学现象，思想与艺术是可具体考查的两个维度。",
     "id": "c61",
     "type": "choice",
     "topic": "文学批评",
-    "caveat": "讲义按批评标准的总称暂取 C。题目若问具体尺度，重点是思想标准与艺术标准。"
+    "optionNotes": [
+      "真伪可以涉及事实或认识分析，不能概括文学评价的整体尺度。",
+      "思想标准是价值评价的具体维度之一；若问分类，这一项成立。",
+      "若问评价文学“依据什么标准”的总称，讲义以价值标准概括。",
+      "艺术标准也是价值评价的具体维度；若问分类，与思想标准并列。"
+    ],
+    "handoutKey": "C",
+    "caveat": "问标准的总称时参考 C；问同版教材涉及的具体评价尺度时答 BD。原题缺少“总称”或“具体尺度”的限定。",
+    "source": "中南财经政法大学 2025 年硕士自命题大纲，第38页；同版教材第八章第一节",
+    "sourceUrl": "https://yjsy.zuel.edu.cn/_upload/article/files/cb/c6/09aa0fd54154a5ffa910cf5e72d2/848fe9ee-171d-4e72-a848-e7706ae89572.pdf#page=41",
+    "sourceKind": "核查线索"
   },
   {
     "no": 62,
@@ -1325,7 +1979,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "接受美学关注读者，文化研究关注社会文化条件。",
     "id": "c62",
     "type": "choice",
-    "topic": "文学批评"
+    "topic": "文学批评",
+    "optionNotes": [
+      "接受美学把读者及历代接受放在研究重心。",
+      "俄国形式主义主要研究作品形式与艺术手法。",
+      "法国结构主义文学研究主要考察结构、符号体系与叙事规则。",
+      "文化研究会考察作品和社会制度、文化生产、权力等之间的联系。"
+    ],
+    "handoutKey": "AD",
+    "source": "高等教育出版社《文学理论》（第二版）第八章，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 63,
@@ -1342,7 +2006,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "日常语言与文学语言。留意诗语突出表达本身。",
     "id": "c63",
     "type": "choice",
-    "topic": "文学批评"
+    "topic": "文学批评",
+    "optionNotes": [
+      "日常或实用语言可作为考察诗性语言的比较一端。",
+      "艺术语言在一般语义上可涵盖文学语言；这道题按专对诗语的用词取“文学语言”。",
+      "“功能语言”不是这一对分法中的术语；诗性是语言功能之一。",
+      "文学语言尤其诗语会突出表达本身的形式，适合与日常语言比较。"
+    ],
+    "handoutKey": "AD",
+    "source": "雅各布逊《语言学与诗学》（Linguistics and Poetics），普林斯顿大学教学资料",
+    "sourceUrl": "https://commons.princeton.edu/eng266-s25/wp-content/uploads/sites/433/2025/04/Jakobson-Linguistics-and-Poetics.pdf",
+    "sourceKind": "文献依据"
   },
   {
     "no": 64,
@@ -1356,10 +2030,20 @@ textarea { resize: vertical; min-height: 112px; }
     "key": "B",
     "uncertain": false,
     "label": "文类和四季对应",
-    "explanation": "弗莱。春喜剧、夏传奇、秋悲剧、冬讽刺。",
+    "explanation": "弗莱在《批评的剖析》中将喜剧、传奇、悲剧、反讽与讽刺依次联系到春、夏、秋、冬。",
     "id": "c64",
     "type": "choice",
-    "topic": "文学批评"
+    "topic": "文学批评",
+    "optionNotes": [
+      "姚斯是接受美学家，提出期待视野等概念。",
+      "弗莱《批评的剖析》把喜剧、传奇、悲剧、反讽／讽刺分别与春夏秋冬关联。",
+      "车尔尼雪夫斯基以《艺术与现实的审美关系》等论述著称。",
+      "尼采《悲剧的诞生》以日神与酒神讨论悲剧。"
+    ],
+    "handoutKey": "B",
+    "source": "诺思洛普·弗莱《批评的剖析》第三篇；芝加哥大学学术论文的文类对应表述",
+    "sourceUrl": "https://knowledge.uchicago.edu/record/2551/files/Heller_uchicago_0330D_15275.pdf#page=8",
+    "sourceKind": "文献依据"
   },
   {
     "no": 65,
@@ -1376,7 +2060,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "文学创作自觉化、审美情感社会化、美感特征个性化。",
     "id": "c65",
     "type": "choice",
-    "topic": "发生与当代文学"
+    "topic": "发生与当代文学",
+    "optionNotes": [
+      "意识到并有意经营表达，体现创作逐步从自发走向自觉。",
+      "情感借群体劳动、仪式和交流形成共享的审美形式。",
+      "创作者和群体对表现形式的选择逐渐出现个性差异。",
+      "“现代化”属于另一时代的特征，不适合描述原始初民的审美自觉。"
+    ],
+    "handoutKey": "ABC",
+    "source": "高等教育出版社《文学理论》（第二版）第九章第一节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 66,
@@ -1393,7 +2087,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "作为文化事业，提供精神文化产品，重视精神价值。",
     "id": "c66",
     "type": "choice",
-    "topic": "发生与当代文学"
+    "topic": "发生与当代文学",
+    "optionNotes": [
+      "“文化行业”泛指文化活动所在的部门，无法区分本题侧重的社会效益。",
+      "“文化职业”描述个人从事的工作，题干在比较生产运作的社会属性。",
+      "作为文化产业，文学生产也通过市场运作、追求经济效益；题干以精神价值与社会效益为焦点。",
+      "作为文化事业，文学生产负责提供精神文化产品，重视公共文化服务和社会效益。"
+    ],
+    "handoutKey": "D",
+    "source": "高等教育出版社《文学理论》（第二版）第十章第一至二节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 67,
@@ -1410,7 +2114,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "受众、规模扩大，依托市场，组织化与制度化。快餐化属消费。",
     "id": "c67",
     "type": "choice",
-    "topic": "发生与当代文学"
+    "topic": "发生与当代文学",
+    "optionNotes": [
+      "传播条件变化使生产规模和参与接受的群体扩大。",
+      "文化产业与文化市场成为当代文学生产的重要运行条件。",
+      "题干问生产，“快餐化”通常用来描述消费。整组选项因此不选。",
+      "平台、出版机制及文化机构使生产更显组织化、制度化。"
+    ],
+    "handoutKey": "ABD",
+    "source": "同版教材第十章第一节；全国哲学社会科学工作办公室马工程教材评介",
+    "sourceUrl": "https://www.nopss.gov.cn/GB/219470/17941733.html",
+    "sourceKind": "文献依据"
   },
   {
     "no": 68,
@@ -1427,7 +2141,17 @@ textarea { resize: vertical; min-height: 112px; }
     "explanation": "电影、电视、卡通读物、网络图像。",
     "id": "c68",
     "type": "choice",
-    "topic": "发生与当代文学"
+    "topic": "发生与当代文学",
+    "optionNotes": [
+      "电影以运动影像为主要呈现手段。",
+      "电视使连续影像进入家庭和大众传播。",
+      "卡通读物把视觉形象与叙事结合，是印刷文化图像化的表现之一。",
+      "网络图像让视觉材料以数字形态快速生产、传播和消费。"
+    ],
+    "handoutKey": "ABCD",
+    "source": "高等教育出版社《文学理论》（第二版）第十章第一至二节，章节定位",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "章节定位"
   },
   {
     "no": 69,
@@ -1445,7 +2169,17 @@ textarea { resize: vertical; min-height: 112px; }
     "id": "c69",
     "type": "choice",
     "topic": "发生与当代文学",
-    "caveat": "讲义暂取 ABC，把“分享”归入传播。"
+    "optionNotes": [
+      "连载作者可以边写边发布，生产与传播的间隔缩短。",
+      "平台可即时发布并分发作品，不必等全书完成。",
+      "评论区、段评等使读者在连载时即时反馈，评论可以与创作同时发生。",
+      "分享通常是传播的一种方式；若题目问用户行为，可以发生同步分享，但它并非独立的第四阶段。"
+    ],
+    "handoutKey": "ABC",
+    "caveat": "按机制参考 ABC；分享在实践中也能同时发生，一般是传播的一种形式。公开材料支持生产与评论同步，未把分享列成独立环节。",
+    "source": "同版教材第十章第二节；中国作家网关于网络文学评论与创作同步的研究",
+    "sourceUrl": "https://www.chinawriter.com.cn/n1/2022/0731/c404027-32490229.html",
+    "sourceKind": "核查线索"
   },
   {
     "id": "t1",
@@ -1465,7 +2199,10 @@ textarea { resize: vertical; min-height: 112px; }
       "视域从哪里来 读者的语言、历史处境和经验决定他从什么角度提问，文本也带着创作时代的经验与意义。",
       "怎样发生融合 读者用已有理解进入文本，也会因文本提供的新线索而修正自己的理解。读古代离别诗时，个人经验帮助体会离情，诗中的送别礼俗、意象和用语又会补充这种理解。",
       "和期待视野联记 期待视野着重回答读者带着什么预期进入阅读，视域融合着重回答进入阅读后理解怎样形成和变化。"
-    ]
+    ],
+    "source": "伽达默尔《真理与方法》；斯坦福哲学百科 Gadamer 条目",
+    "sourceUrl": "https://plato.stanford.edu/entries/gadamer/",
+    "sourceKind": "核查线索"
   },
   {
     "id": "t2",
@@ -1486,7 +2223,10 @@ textarea { resize: vertical; min-height: 112px; }
       "把四要素串起来 社会生活提供材料，作家选择、加工材料并创作作品，作品承载艺术形象和意蕴，读者通过接受使价值显现。",
       "把环节连起来 读者的评论和评价还可能反馈给作者，影响后来的写作。文学活动可从创作、传播、接受和批评的联系中理解。",
       "举例 鲁迅从社会生活中取材，经创作塑造孔乙己，读者通过人物动作、对话和酒店的笑声理解形象并形成评价。"
-    ]
+    ],
+    "source": "高等教育出版社《文学理论》（第二版）绪论",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "id": "t3",
@@ -1505,7 +2245,10 @@ textarea { resize: vertical; min-height: 112px; }
       "交代过程 阅读先发生在语言层面。读者读懂字词和句子以后，再借生活经验想象声音、色彩、动作和场面。",
       "举例 读“大漠孤烟直，长河落日圆”，视线接触的是文字。广阔沙漠、直立的烟和圆形落日是读者依词句重构的景象。",
       "联系第 7 章 同一段文字可以唤起不同读者各有细节的图景，文字提供的方位、动作等线索仍对这些想象形成约束。"
-    ]
+    ],
+    "source": "高等教育出版社《文学理论》（第二版）第一章第三节",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "id": "t4",
@@ -1524,7 +2267,10 @@ textarea { resize: vertical; min-height: 112px; }
       "两个判断角度 看具体人物、情境与情感是否可感可信，也看作品是否揭示了有代表性的社会关系和生活规律。",
       "联系虚构与典型 作家可以通过选择、概括和虚构创造可信的人物。典型环境与典型人物的联系有助于把生活的内在矛盾表现出来。",
       "举例 《骆驼祥子》通过祥子反复失去车、谋生选择越来越少的遭遇，写出当时城市底层劳动者的处境。"
-    ]
+    ],
+    "source": "同版教材第四章第二节；恩格斯《致玛格丽特·哈克奈斯》",
+    "sourceUrl": "https://www.marxists.org/archive/marx/works/1888/letters/88_04_15.htm",
+    "sourceKind": "核查线索"
   },
   {
     "id": "t5",
@@ -1546,7 +2292,10 @@ textarea { resize: vertical; min-height: 112px; }
       "四项怎样展开 认识是理解生活和历史，教育是受启发并形成价值判断，审美是获得形象与形式带来的审美体验，娱乐是获得愉悦和休息。",
       "说明功能的整体性 在一次阅读中，几种功能可以一同发生。审美感受常成为读者获得认识、教育和娱乐的中介。",
       "举例 读《孔乙己》，描写和叙述方式带来审美体验，读者也从众人的笑声中认识当时的社会冷漠，并产生反思。"
-    ]
+    ],
+    "source": "马工程《文学理论》（第二版）第二章·文学的功能（玉林师范学院公开样章）",
+    "sourceUrl": "https://rsc.ylu.edu.cn/uploads/20260106/1767712899728074927.pdf#page=21",
+    "sourceKind": "教材原文"
   },
   {
     "id": "t6",
@@ -1566,7 +2315,10 @@ textarea { resize: vertical; min-height: 112px; }
       "从哪些方面识别 可以看作品怎样用词、怎样安排节奏与音韵、怎样设置叙述次序。形式的组织会改变读者感受作品的方式。",
       "联系陌生化 陌生化是激活文学感受的一种手法。文学性回答作品何以具有文学特性，陌生化回答表达怎样使熟悉事物重新被感知。",
       "举例 “红杏枝头春意闹”用“闹”写春意，让读者注意到词语本身，也让静态的春景有了动态和声势。"
-    ]
+    ],
+    "source": "雅各布逊《语言学与诗学》；俄国形式主义的“文学性”论述",
+    "sourceUrl": "https://commons.princeton.edu/eng266-s25/wp-content/uploads/sites/433/2025/04/Jakobson-Linguistics-and-Poetics.pdf",
+    "sourceKind": "核查线索"
   },
   {
     "id": "t7",
@@ -1586,7 +2338,10 @@ textarea { resize: vertical; min-height: 112px; }
       "常见做法 可以改变词语的惯常搭配，可以用不同寻常的观察视角叙述，也可以打乱人们习惯的叙述顺序。",
       "把作用写出来 手法让读者在原本可以一眼认出的事物上停留，注意到以往略过的形状、动作、关系或意义。",
       "举例 “红杏枝头春意闹”把常用于声音或动作的“闹”用来写春意，读者因此重新体会花开繁盛的样子。"
-    ]
+    ],
+    "source": "什克洛夫斯基《作为手法的艺术》",
+    "sourceUrl": "",
+    "sourceKind": "核查线索"
   },
   {
     "id": "t8",
@@ -1607,7 +2362,10 @@ textarea { resize: vertical; min-height: 112px; }
       "写构成 文学接受包含读者与作品的双向互动，也包含读者以作品为媒介和作者进行的交流。",
       "写过程 分析时可分为阅读准备、审美感受、审美评价。实际阅读中，形成判断之后也可能回读，再获得新的感受。",
       "写作用 读者能实现和丰富作品的审美价值。作品中未明说的动机、情感或情节关系，也会给读者留下二度创造的空间。"
-    ]
+    ],
+    "source": "高等教育出版社《文学理论》（第二版）第七章",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "id": "t9",
@@ -1626,7 +2384,10 @@ textarea { resize: vertical; min-height: 112px; }
       "两个方面 买纸质书或订阅电子章节涉及获得文学产品的物质方面。阅读内容、体验情感、获得审美满足属于精神方面。",
       "与文学接受联记 文学消费的角度包括产品如何取得、使用以及市场条件。文学接受的角度着重解释作品怎样在阅读中得到理解和具体化。",
       "联系第 10 章 读者的购买、订阅和评价会形成消费反馈，并影响平台推荐、出版和后续生产。"
-    ]
+    ],
+    "source": "高等教育出版社《文学理论》（第二版）第十章第一节",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "id": "t10",
@@ -1645,7 +2406,10 @@ textarea { resize: vertical; min-height: 112px; }
       "来源 读者曾读过的作品、对某种体裁的认识、文化背景及个人生活经验，都会使读者在初读时产生预期。",
       "怎样变化 作品可以顺应预期，也可以使读者重新认识这一类作品。预期与作品之间的差异，可以表现出作品的新颖程度。",
       "举例 读者拿起侦探小说，通常期待谜案、线索和揭晓。如果小说故意留下结局，读者会调整对这类作品的预期。"
-    ]
+    ],
+    "source": "姚斯《文学史作为向文学理论的挑战》；同版教材第七章",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "id": "t11",
@@ -1665,7 +2429,10 @@ textarea { resize: vertical; min-height: 112px; }
       "形象怎样重构 读者把文字暗示转化为可以想象的人物、情境和场景，未明说的细节可以依据线索补足。",
       "意蕴怎样开掘 读者还会结合自身经验理解人物的命运、选择和社会关系。不同读者的理解可以各有侧重，并都能找到文本依据。",
       "举例 读《祝福》时，可以依据祥林嫂的遭遇理解礼教压迫，也可以结合众人的反应体会鲁镇看客的冷漠。"
-    ]
+    ],
+    "source": "高等教育出版社《文学理论》（第二版）第七章第三节",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "id": "t12",
@@ -1684,7 +2451,10 @@ textarea { resize: vertical; min-height: 112px; }
       "常见位置 可以是情节的省略、人物动机的隐去、场景转换之间缺少明确过渡，或叙述视角之间留下的关系。",
       "有什么作用 读者得把分散线索放在一起，暂时提出一种理解，并随情节发展调整自己对人物或事件的推断。",
       "举例 《天净沙·秋思》没有交代旅人的身份和往事。古道、瘦马、夕阳及“断肠”引导读者想象其长期漂泊的处境。"
-    ]
+    ],
+    "source": "伊瑟尔《文本的召唤结构》；同版教材第七章",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "id": "t13",
@@ -1703,7 +2473,10 @@ textarea { resize: vertical; min-height: 112px; }
       "写清怎么做 先从语言、结构、人物等细节中寻找依据，再用适当的方法解释作品，进一步判断其思想与艺术上的价值。",
       "联系标准 美学和历史的观点要求同时考察作品的艺术表现及其产生的历史条件。具体批评中，可以看思想内涵与艺术形式。",
       "举例 评论《孔乙己》时，可据反复出现的笑声与叙述者的观察说明作品如何在形式上呈现社会冷漠，再评价这一写法的作用。"
-    ]
+    ],
+    "source": "高等教育出版社《文学理论》（第二版）第八章第一节",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "id": "s1",
@@ -1721,7 +2494,10 @@ textarea { resize: vertical; min-height: 112px; }
       "文学理论以具体文学经验为依据，通过概念、判断和推理，提炼能够解释多种文学现象的共同特性和规律。",
       "例如，《孔乙己》把人物放在咸亨酒店的嘲笑与冷眼中，《骆驼祥子》让人物在城市底层谋生的困境中改变命运。两部作品都通过具体人物与其生活环境的关系揭示较广泛的社会现实，由此可理解文学典型中鲜明个性与社会概括相统一的规律。",
       "从不同时代、不同作家的作品中抽象出的原理，可以反过来指导新的阅读，并在新的文学经验中接受检验。"
-    ]
+    ],
+    "source": "高等教育出版社《文学理论》（第二版）绪论第一部分",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "id": "s2",
@@ -1730,17 +2506,17 @@ textarea { resize: vertical; min-height: 112px; }
     "q": "简要论述文学理论的研究对象和性质。",
     "material": "",
     "points": [
-      "对象写四要素及其关系",
-      "性质写理论性",
-      "实践性",
-      "科学性",
-      "人文性"
+      "四要素及其关系",
+      "理论性、实践性、科学性、人文性"
     ],
     "chapter": "绪论第一部分",
     "answer": [
       "研究对象是文学活动及其普遍规律与特性。它考察社会生活、作家、作品和读者等要素之间的关系，涉及创作、作品、接受、批评以及文学的历史发展。",
       "文学理论是文艺学中运用概念、判断和推理进行一般性研究的理论学科。实践性表现在取材于文学实践并能反过来指导它，科学性表现在有依据地、系统地揭示规律，人文性表现在关切人的情感、价值和精神生活。文学理论也具有开放性，会随着文学实践发展而更新。"
-    ]
+    ],
+    "source": "高等教育出版社《文学理论》（第二版）绪论第一部分",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "id": "s3",
@@ -1758,7 +2534,10 @@ textarea { resize: vertical; min-height: 112px; }
       "①认识性。文学以艺术形象把握社会生活，作品蕴含作家对现实及其内在联系的认识。",
       "②倾向性。作家在选择材料、塑造形象和组织情节时，表现出一定的思想立场、情感态度和价值取向。倾向应同艺术真实统一。",
       "③实践性。文学来自社会实践，经由创作与接受进入社会生活，并通过影响读者的认识、情感和价值观，对社会实践发挥作用。"
-    ]
+    ],
+    "source": "高等教育出版社《文学理论》（第二版）第一章第一节",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "id": "s4",
@@ -1775,7 +2554,10 @@ textarea { resize: vertical; min-height: 112px; }
     "answer": [
       "①共同劳动产生交流与协作的需要，也推动发音和思维能力发展，为语言形成准备条件。②语言使初民能够记忆、加工并表达生活经验与感情，提供了文学得以发生的基本媒介。③早期文学首先依靠口头语言，常和音乐、舞蹈、仪式结合，并借节奏、反复和口耳相传形成逐步稳定的表达。",
       "例如《弹歌》用短促、有节奏的口语呈现制弓、射猎的过程，可同时说明劳动内容、口头表达与节奏形式之间的联系。"
-    ]
+    ],
+    "source": "高等教育出版社《文学理论》（第二版）第九章第一节",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "id": "s5",
@@ -1793,7 +2575,10 @@ textarea { resize: vertical; min-height: 112px; }
       "①间接性。读者通过语言符号和联想、想象，在心中构成形象。如从“枯藤老树昏鸦”想象秋日暮景。",
       "②精神性。语言可以表现心理活动、细微情绪和抽象思考。马致远用“断肠人在天涯”，把眼前暮景和漂泊者的内在情绪连起来。",
       "③蕴藉性。有限的文字可以通过意象、节奏和语境含蓄地传达言外之意。“小桥流水人家”与天涯行旅并置，还可以读出归乡愿望。"
-    ]
+    ],
+    "source": "高等教育出版社《文学理论》（第二版）第一章第三节",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "id": "s6",
@@ -1810,7 +2595,10 @@ textarea { resize: vertical; min-height: 112px; }
       "①文学是语言的审美艺术，通过形象、情感和艺术形式满足人的审美需要。审美功能直接体现了文学的性质。",
       "②认识、教育和娱乐等功能常通过审美感受实现。读者先感到形象生动、情感真切，再由共鸣、想象和思考获得认识、启发与愉悦。这些功能往往在一次阅读中一起发生。",
       "例如，读《孔乙己》时，读者通过叙述语气和反复出现的笑声感受人物的悲剧，也由此认识当时的社会冷漠，产生同情与反思。"
-    ]
+    ],
+    "source": "马工程《文学理论》（第二版）第二章·文学的功能（玉林师范学院公开样章）",
+    "sourceUrl": "https://rsc.ylu.edu.cn/uploads/20260106/1767712899728074927.pdf#page=21",
+    "sourceKind": "教材原文"
   },
   {
     "id": "s7",
@@ -1827,7 +2615,10 @@ textarea { resize: vertical; min-height: 112px; }
       "①作家从社会生活中选择有意义的素材，依据自己的经验、情感和价值判断加以提炼，以语言、形象和结构赋予作品认识、思想和审美价值。",
       "②读者经由阅读、想象、体验和评价，使文本中潜在的意义和价值转化为实际的审美经验。不同读者还会依据文本发现新的意蕴，丰富作品在不同时代的意义。",
       "例如鲁迅创造了祥林嫂的形象，读者既可从情节读到礼教对人物的压迫，也可结合鲁镇人对她的态度读出看客的冷漠。"
-    ]
+    ],
+    "source": "马工程《文学理论》（第二版）第二章·文学价值及其生成（玉林师范学院公开样章）",
+    "sourceUrl": "https://rsc.ylu.edu.cn/uploads/20260106/1767712899728074927.pdf#page=10",
+    "sourceKind": "教材原文"
   },
   {
     "id": "s8",
@@ -1845,7 +2636,10 @@ textarea { resize: vertical; min-height: 112px; }
       "王国维从形象与情感能否在阅读中鲜明呈现来区分二者。“不隔”的语言让景物如在眼前、情感能够体会。“隔”的表达会因典故、替代语或抽象措辞而增加理解的距离。",
       "“池塘生春草”“空梁落燕泥”用具体物象与动作使景可见。欧阳修笔下晴日草色连云和行人之愁，也容易让读者由景入情。“谢家池上，江淹浦畔”则需要先联想到谢灵运咏春草、江淹《别赋》的典故，才能把握其中的咏春与离愁。",
       "姜夔写“玉梯凝望久”“萋萋千里”，有可想见的动作和远景。“酒祓清愁，花消英气”偏于抽象，画面较难直接呈现。可归结到文学创作的语言呈现，措辞的表现力决定读者能否真切进入作品情境。"
-    ]
+    ],
+    "source": "王国维《人间词话》，“问‘隔’与‘不隔’之别”",
+    "sourceUrl": "https://zh.wikisource.org/wiki/人間詞話",
+    "sourceKind": "核查线索"
   },
   {
     "id": "s9",
@@ -1862,7 +2656,10 @@ textarea { resize: vertical; min-height: 112px; }
       "①两者联系日益密切。文化市场、出版机构和网络平台把创作、传播与消费连在一起。生产提供作品、塑造消费需求，消费通过购买、阅读和反馈影响作品的传播与再生产。",
       "②消费对生产的反作用增强。在消费文化影响下，满足细分读者需求、获得市场回报成为制作与传播的重要考虑，生产的动力和目标呈现变化。比如网络小说连载时，平台数据与读者评论会影响选题、更新节奏和后续出版。",
       "评价这种变化时，可补一句文学生产既是精神生产也是商品生产，应把社会效益放在首位，追求社会效益和经济效益相统一。"
-    ]
+    ],
+    "source": "高等教育出版社《文学理论》（第二版）第十章第一节",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "id": "s10",
@@ -1879,7 +2676,10 @@ textarea { resize: vertical; min-height: 112px; }
       "艺术想象是创作主体调动已有生活经验与记忆表象，经选择、加工与重新组合，创造艺术形象的心理过程。",
       "①超越时空。“形在江海之上，心存魏阙之下”写身体所在与心所向相分离，“思接千载，视通万里”分别写想象贯通古今、跨越空间。",
       "②形象与情感相交织。“悄焉动容”写情感被触动，“珠玉之声”“风云之色”写想象中活跃的感性形象。“神与物游”说明主体的情思随着物象展开，外物也因情感和想象而成为可用于创作的形象。"
-    ]
+    ],
+    "source": "刘勰《文心雕龙·神思》；高等教育出版社《文学理论》（第二版）第三章第二节",
+    "sourceUrl": "https://zh.wikisource.org/wiki/文心雕龍/神思",
+    "sourceKind": "核查线索"
   },
   {
     "id": "s11",
@@ -1898,7 +2698,10 @@ textarea { resize: vertical; min-height: 112px; }
       "①自指性。文学语言在传达意义的同时，还让读者注意语言本身的组织和表达方式，诗歌尤其明显。②新异性。通过独特的搭配、修辞或句式，使熟悉的事物重新进入感受。",
       "③生命性。语言能让人物、景物和情感活动显得鲜活，形成富有生命感的艺术世界。④韵律性。通过音调、节奏、反复、停顿或押韵形成音乐美。",
       "如“红杏枝头春意闹”，一个“闹”字把繁盛的春景写得有声势、有活力，可用于说明新异性和生命性。"
-    ]
+    ],
+    "source": "高等教育出版社《文学理论》（第二版）第四章第一节",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   },
   {
     "id": "s12",
@@ -1915,28 +2718,32 @@ textarea { resize: vertical; min-height: 112px; }
       "①作品作用于读者。文本的语言、情节、形象和结构为阅读提供线索，也限定解释的范围。作品中的空白和未定之处又召唤读者联想、推断，使读者原有的期待视野发生调整。",
       "②读者作用于作品。读者调动经验、情感和想象，依据线索填补空白、重构形象、开掘意蕴，进行二度创造，使作品的潜在审美价值在阅读中变为现实。",
       "例如读“断肠人在天涯”时，读者可以想象旅人的经历和思念的对象，秋暮、古道与“天涯”等线索也为这种想象提供了依据。两向作用共同构成审美具体化。"
-    ]
+    ],
+    "source": "高等教育出版社《文学理论》（第二版）第七章第一节、第三节",
+    "sourceUrl": "https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=5efa2251b0b2bda7c523cb69",
+    "sourceKind": "核查线索"
   }
 ];
 </script>
 <script>
 const LETTERS = "ABCD";
 const BY_ID = new Map(QUESTIONS.map(q => [q.id, q]));
+const CHOICES = QUESTIONS.filter(q => q.type === "choice");
 const TOPICS = [...new Set(QUESTIONS.filter(q => q.topic).map(q => q.topic))];
 const TYPES = {
-  choice: {name: "选择题", action: "选择题刷题", icon: "选", detail: "单选与多选，提交后看解析。"},
+  choice: {name: "选择题", action: "选择题刷题", icon: "选", detail: "逐题作答，立刻核对每个选项。"},
   term: {name: "名词解释", action: "名词解释背诵", icon: "释", detail: "先凭记忆回答，再核对必记关键词。"},
   short: {name: "简答与材料", action: "简答与材料练习", icon: "答", detail: "先列答题提纲，再对照参考答案。"}
 };
-const PAGE_NAMES = {home:"复习首页",bank:"讲义题库",mistakes:"错题与收藏",notes:"易混考点",practice:"正在练习",summary:"本轮小结"};
+const PAGE_NAMES = {home:"复习首页",bank:"讲义题库",mistakes:"错题与收藏",notes:"易混考点",practice:"正在练习",summary:"本轮小结",exam:"选择题整卷测试",examReview:"交卷前检查",examReport:"整卷成绩"};
 const STORE_KEY = "literary-theory-review-v1";
 const main = document.querySelector("#main");
 const copy = {choice:"选择题",term:"名词",short:"简答"};
-const empty = () => ({records:{}, stars:{}, run:null});
+const empty = () => ({records:{}, stars:{}, run:null, exam:null, examResult:null, auditVersion:1});
 let state = empty();
 try {
   const saved = JSON.parse(localStorage.getItem(STORE_KEY));
-  if (saved?.records && saved?.stars) state = saved;
+  if (saved?.records && saved?.stars) state = {...empty(), ...saved, auditVersion:saved.auditVersion || 0};
 } catch { showStorageError(); }
 let page = "home";
 let reviewFilter = "retry";
@@ -1947,6 +2754,7 @@ let selection = new Set();
 let revealed = false;
 let draft = "";
 let result = null;
+let examFilter = "missed";
 
 function showStorageError() {
   document.querySelector("#storage-status").textContent = "当前浏览器无法保存进度";
@@ -1964,7 +2772,7 @@ const byType = type => QUESTIONS.filter(q => q.type === type);
 const record = q => state.records[q.id];
 const status = q => record(q)?.status;
 const reviewItems = filter => QUESTIONS.filter(q => filter === "star" ? state.stars[q.id] : status(q) === "retry");
-const counted = q => q.type === "choice" && !q.uncertain && Boolean(record(q));
+const counted = q => q.type === "choice" && !q.uncertain && ["mastered","retry"].includes(status(q));
 const pct = (n, d) => d ? Math.round(n * 100 / d) : 0;
 const btn = (label, attrs, kind = "outline") => '<button type="button" class="btn btn-' + kind + '" ' + attrs + '>' + x(label) + '</button>';
 const pill = (label, kind = "") => '<span class="pill ' + kind + '">' + x(label) + '</span>';
@@ -1972,6 +2780,23 @@ const heading = (title, body, action = "") => '<header class="page-head"><div><h
 const emptyPanel = (title, description, action = "") => '<div class="panel empty"><strong>' + x(title) + '</strong><p>' + x(description) + '</p>' + action + '</div>';
 const meter = (value) => '<div class="track" aria-hidden="true"><i style="width:' + value + '%"></i></div>';
 const itemLabel = q => q.type === "choice" ? "选择" : q.type === "term" ? "名词" : q.material ? "材料" : "简答";
+const selectedLetters = letters => [...letters].sort().join("");
+const isSingleChoice = q => !q.uncertain && q.key.length === 1;
+const choiceTag = q => q.uncertain ? "可选一项或多项" : isSingleChoice(q) ? "单选" : "多选";
+
+function toggleLetter(q, letters, letter) {
+  if (letters.has(letter)) letters.delete(letter);
+  else {
+    if (isSingleChoice(q)) letters.clear();
+    letters.add(letter);
+  }
+  return letters;
+}
+function gradeChoice(q, letters) {
+  if (q.uncertain) return "reference";
+  if (!letters) return "skipped";
+  return letters === q.key ? "mastered" : "retry";
+}
 
 function homeView() {
   const studied = QUESTIONS.filter(record).length;
@@ -1979,8 +2804,8 @@ function homeView() {
   const marked = reviewItems("star").length;
   const objective = QUESTIONS.filter(counted);
   const correct = objective.filter(q => status(q) === "mastered").length;
-  const primary = state.run ? btn("继续上次练习", 'data-action="resume"', "primary") : btn("开始 10 题速练", 'data-action="mixed"', "primary");
-  const secondary = state.run ? btn("开始 10 题速练", 'data-action="mixed"') : btn("查看讲义题库", 'data-page="bank"');
+  const primary = btn(state.exam ? "继续整卷测试" : "开始 69 题整卷测试", 'data-action="exam-open"', "primary");
+  const secondary = state.run ? btn("继续上次练习", 'data-action="resume"') : btn("开始 10 题速练", 'data-action="mixed"');
   const cards = Object.entries(TYPES).map(([type, meta]) =>
     '<button class="mode-card" type="button" data-mode="' + type + '"><span class="mode-icon" aria-hidden="true">' + meta.icon +
     '</span><div><strong>' + meta.action + '</strong><small>' + byType(type).length + ' 题</small></div><p>' + meta.detail + '</p></button>'
@@ -1995,18 +2820,21 @@ function homeView() {
     return '<button type="button" class="topic-row" data-topic="' + x(topic) + '"><strong>' + x(topic) + '</strong><small>' + items.filter(record).length + '/' + items.length + '</small></button>';
   }).join("");
   return '<section class="hero"><div class="hero-copy"><div class="hero-tag">马工程《文学理论》第二版</div><h1>文学理论复习室</h1>' +
-    '<p>讲义共 94 题。刷选择、背名词、练简答，错题随手回练。</p><div class="actions">' + primary + secondary +
+    '<p>讲义共 94 题。支持 69 道选择题完整乱序测试，交卷后逐项核对。</p><div class="actions">' + primary + secondary +
     '</div></div><div class="hero-art" aria-hidden="true"><span class="art-orbit"></span><span class="art-star">✦</span><span class="art-star second">✧</span><span class="art-book back"></span><span class="art-book middle"></span><span class="art-book front"><span>文学理论</span></span></div></section>' +
-    '<section class="section"><div class="section-head"><h2>按题型复习</h2></div><div class="mode-grid">' + cards + '</div></section>' +
+    (state.exam || state.examResult ? '<section class="section exam-entry panel"><div><h2>整卷记录</h2><p>' +
+    (state.exam ? examCountText(state.exam) + "，进度已保存。" : "上次交卷已保存，可继续查看解析。") +
+    '</p></div>' + (state.examResult ? btn("上次成绩", 'data-action="exam-result"') : '') + '</section>' : '') +
+    '<section class="section"><div class="section-head"><h2>按题型复习</h2>' + (state.run ? btn("另做 10 题速练",'data-action="mixed"',"text") : '') + '</div><div class="mode-grid">' + cards + '</div></section>' +
     '<div class="section dashboard-bottom"><section class="panel"><div class="section-head"><h2>复习进度</h2></div><div class="progress-content"><div class="ring" style="--fill:' +
     pct(studied,QUESTIONS.length) + '%"><div><strong>' + pct(studied,QUESTIONS.length) + '%</strong><small>已练题目</small></div></div><div class="progress-rows">' + bars + '</div></div></section>' +
     '<section class="panel"><div class="section-head"><h2>练习记录</h2>' + btn("查看记录", 'data-page="mistakes"', "text") + '</div>' +
-    '<div class="quick-lines"><p>待回练 <strong>' + queue + ' 题</strong>　收藏 <strong>' + marked + ' 题</strong></p><p>选择题最近正确率 <strong>' + (objective.length ? pct(correct,objective.length) + '%' : '—') + '</strong></p><p>最近正确率按每题最后一次提交计算，讲义参考题单列。</p></div></section></div>' +
+    '<div class="quick-lines"><p>待回练 <strong>' + queue + ' 题</strong>　收藏 <strong>' + marked + ' 题</strong></p><p>选择题最近正确率 <strong>' + (objective.length ? pct(correct,objective.length) + '%' : '—') + '</strong></p><p>按每题最后一次得分计算，争议题单列。</p></div></section></div>' +
     '<section class="section"><div class="section-head"><h2>选择题专题</h2><p>按考点找题</p></div><div class="topic-grid">' + topics + '</div></section>';
 }
 
 function row(q) {
-  const tag = q.uncertain ? pill("讲义参考", "warn") : status(q) === "retry" ? pill(q.type === "choice" ? "待订正" : "待重背","bad") :
+  const tag = q.uncertain ? pill("参考题", "warn") : status(q) === "retry" ? pill(q.type === "choice" ? "待订正" : "待重背","bad") :
     status(q) === "mastered" ? pill(q.type === "choice" ? "最近答对" : "已背出") : "";
   return '<button class="bank-row" type="button" data-item="' + q.id + '"><span class="row-id">' + itemLabel(q) + ' ' + q.no + '</span><span class="row-title">' +
     x(q.material ? q.q.split("\n")[0] : q.q) + (state.stars[q.id] ? ' <span aria-label="已收藏">★</span>' : '') + '</span>' + tag + '</button>';
@@ -2022,7 +2850,7 @@ function matches() {
   });
 }
 function bankView() {
-  const topicOptions = [["all","全部考点"],...TOPICS.map(topic => [topic,topic]),["ref","讲义参考题"]];
+  const topicOptions = [["all","全部考点"],...TOPICS.map(topic => [topic,topic]),["ref","争议参考题"]];
   const typeOptions = [["all","全部题型"],...Object.entries(TYPES).map(([type,meta]) => [type,meta.name])];
   const options = (data, current) => data.map(([value,name]) => '<option value="' + x(value) + '"' + (value === current ? " selected" : "") + '>' + x(name) + '</option>').join("");
   return heading("讲义题库","用题号或关键词找题，也可以按题型和考点筛选。") +
@@ -2089,14 +2917,15 @@ function notesView() {
   '</summary><table><tbody>' + note.rows.map(([name,desc]) => '<tr><th scope="row">' + name + '</th><td>' + desc + '</td></tr>').join("") +
   '</tbody></table><div class="actions">' + note.links.map(([id,label]) => btn(label,'data-item="' + id + '"')).join("") + '</div></details>').join("");
   return heading("易混考点","先看概念之间的区别，再到原题里检验。") + '<div class="note-grid">' + cards +
-    '<details class="panel"><summary>讲义标星题及核对说明</summary><ul>' +
-    QUESTIONS.filter(q => q.uncertain).map(q => '<li>' + btn("选择 " + q.no,'data-item="' + q.id + '"',"text") + x(q.caveat) + '</li>').join("") +
+    '<details class="panel"><summary>讲义订正与争议题</summary><ul>' +
+    CHOICES.filter(q => q.change || q.uncertain).map(q => '<li>' + btn("选择 " + q.no,'data-item="' + q.id + '"',"text") + x(q.change || q.caveat) + '</li>').join("") +
     '</ul></details></div>';
 }
 
 let singleRun = null;
 const currentRun = () => singleRun || state.run;
-const currentQuestion = () => BY_ID.get(currentRun()?.ids[currentRun()?.index]);
+const currentPracticeQuestion = () => BY_ID.get(currentRun()?.ids[currentRun()?.index]);
+const currentQuestion = () => page === "exam" ? BY_ID.get(state.exam.ids[state.exam.index]) : currentPracticeQuestion();
 
 function saveStep() {
   if (!singleRun && state.run) {
@@ -2163,19 +2992,24 @@ function advance() {
 function submitChoice() {
   const q = currentQuestion();
   if (!q || q.type !== "choice" || !selection.size || result) return;
-  const correct = [...selection].sort().join("") === q.key;
-  updateRecord(q,q.uncertain ? "reference" : correct ? "mastered" : "retry");
+  updateRecord(q,gradeChoice(q,selectedLetters(selection)));
   render();
   document.querySelector("#answer")?.focus({preventScroll:false});
 }
 function selectOption(letter) {
   const q = currentQuestion();
-  if (!q || result) return;
-  if (selection.has(letter)) selection.delete(letter);
-  else {
-    if (q.key.length === 1) selection.clear();
-    selection.add(letter);
+  if (!q || !q.opts?.[LETTERS.indexOf(letter)] || (page !== "exam" && result)) return;
+  if (page === "exam") {
+    const answers = state.exam.answers;
+    answers[q.id] = selectedLetters(toggleLetter(q, new Set(answers[q.id] || ""), letter));
+    save();
+    for (const button of main.querySelectorAll("[data-option]")) {
+      button.setAttribute("aria-pressed",String(answers[q.id].includes(button.dataset.option)));
+    }
+    updateExamProgress();
+    return;
   }
+  toggleLetter(q, selection, letter);
   for (const button of main.querySelectorAll("[data-option]")) {
     button.setAttribute("aria-pressed",String(selection.has(button.dataset.option)));
   }
@@ -2188,11 +3022,11 @@ function practiceView() {
   const run = currentRun();
   const starred = Boolean(state.stars[q.id]);
   const numeric = (run.index+1) + " / " + run.ids.length;
-  const tag = q.type === "choice" ? (q.key.length === 1 ? "单选" : "多选") : q.material ? "材料题" : TYPES[q.type].name;
+  const tag = q.type === "choice" ? choiceTag(q) : q.material ? "材料题" : TYPES[q.type].name;
   const header = '<div class="practice-top">' + btn("返回" + PAGE_NAMES[run.returnPage], 'data-action="leave"') + '<strong>' + x(run.label) + '　' + numeric +
     '</strong></div>' + meter(pct(run.index+1,run.ids.length));
   const tools = '<div class="question-meta">' + pill(tag) + pill("讲义第 " + q.no + " 题","neutral") +
-    (q.chapter ? pill(q.chapter,"neutral") : q.topic ? pill(q.topic,"neutral") : "") + (q.uncertain ? pill("讲义参考题","warn") : "") +
+    (q.chapter ? pill(q.chapter,"neutral") : q.topic ? pill(q.topic,"neutral") : "") +
     '<div class="favorite">' + btn(starred ? "★ 已收藏" : "☆ 收藏",'data-action="star" id="star" aria-pressed="' + starred + '"') + '</div></div>';
   const content = q.type === "choice" ? choiceContent(q) : subjectiveContent(q);
   return '<div class="practice">' + header + '<section class="panel practice-card">' + tools + '<h1 class="question-title" id="current-q">' +
@@ -2202,26 +3036,53 @@ function nextButton() {
   const run = currentRun();
   return btn(run.index+1 === run.ids.length ? "查看本轮小结" : "下一题", 'data-action="next"', "primary");
 }
-function choiceContent(q) {
-  const selected = [...selection].sort().join("");
-  const options = q.opts.map((option,index) => {
+function choiceOptions(q, pickedLetters, outcome) {
+  return '<div class="options" role="group" aria-labelledby="current-q">' + q.opts.map((option,index) => {
     const letter = LETTERS[index];
-    const picked = selection.has(letter);
-    const marker = result && q.key.includes(letter) ? " correct" : result && picked ? " wrong" : "";
-    return '<button class="option' + marker + '" type="button" data-option="' + letter + '" aria-pressed="' + picked + '"' + (result ? " disabled" : "") + '><em>' + letter + '</em><span>' + x(option) + '</span></button>';
+    const picked = pickedLetters.includes(letter);
+    const marker = outcome && !q.uncertain && q.key.includes(letter) ? " correct" : outcome && !q.uncertain && picked ? " wrong" : "";
+    return '<button class="option' + marker + '" type="button" data-option="' + letter + '" aria-pressed="' + picked + '"' +
+      (outcome ? " disabled" : "") + '><em>' + letter + '</em><span>' + x(option) + '</span></button>';
+  }).join("") + '</div>';
+}
+function sourceLine(q) {
+  const source = q.sourceUrl
+    ? '<a href="' + x(q.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + x(q.source) + '</a>'
+    : x(q.source);
+  return '<p class="source-line"><strong>' + x(q.sourceKind) + '</strong> ' + source + '</p>';
+}
+function choiceFeedback(q, picked, outcome, interactive = false) {
+  const statusText = {mastered:"回答正确", retry:"答错了，已加入待回练", reference:"有争议，作为参考", skipped:"本题未作答"}[outcome];
+  const kind = q.uncertain ? "ref" : outcome === "mastered" ? "good" : outcome === "retry" ? "incorrect" : "";
+  const notes = q.optionNotes.map((note,index) => {
+    const letter = LETTERS[index];
+    const selected = picked.includes(letter);
+    const keyed = q.key.includes(letter);
+    const flag = q.uncertain ? (keyed ? "参考选项" : "参考答案未选") :
+      keyed ? (selected ? "选对" : "漏选") : selected ? "误选" : "不选";
+    const rowKind = q.uncertain ? "neutral" : keyed ? (selected ? "" : "warn") : selected ? "bad" : "neutral";
+    return '<li><b class="letter-key">' + letter + '</b><div><div class="option-note-title"><strong>' + x(q.opts[index]) + '</strong>' +
+      pill(flag,rowKind) + (q.uncertain && selected ? pill("你选了","neutral") : "") + '</div><p>' + x(note) + '</p></div></li>';
   }).join("");
-  const statusText = q.uncertain ? "按讲义核对" : result === "mastered" ? "回答正确" : "这题已加入待回练";
-  return '<div class="options" role="group" aria-labelledby="current-q">' + options + '</div>' +
-    (result ? '<div class="answer" id="answer" tabindex="-1"><strong>' + statusText + '　' + (q.uncertain ? "讲义参考答案 " : "正确答案 ") +
-      q.key + '</strong><p>你的选择 ' + selected + '</p><p>' + x(q.explanation) + '</p>' + (q.caveat ? '<p class="caveat">' + x(q.caveat) + '</p>' : '') + '</div>' : '') +
-    '<div class="actions practice-actions"><div>' + (!result && q.key.length > 1 ? '<span class="form-label">选全后再提交。</span>' : '') +
-    '</div><div>' + (result ? nextButton() : btn("提交答案",'data-action="submit" id="submit-choice"' + (!selection.size ? ' disabled' : ''),"primary")) + '</div></div>';
+  return '<section class="answer feedback ' + kind + '"' + (interactive ? ' id="answer" tabindex="-1"' : '') +
+    '><div class="feedback-title"><h2>' + statusText + '</h2>' + pill(q.uncertain ? "参考答案 " + q.key : "核对答案 " + q.key, q.uncertain ? "warn" : "") +
+    pill("你的选择 " + (picked || "未作答"), "neutral") + '</div><p>' + x(q.explanation) + '</p>' +
+    (q.caveat || q.change ? '<p class="caveat">' + x(q.caveat || q.change) + '</p>' : '') +
+    '<h3>逐项解析</h3><ul class="option-notes">' + notes + '</ul>' + sourceLine(q) + '</section>';
+}
+function choiceContent(q) {
+  const selected = selectedLetters(selection);
+  return choiceOptions(q,selected,result) + (result ? choiceFeedback(q,selected,result,true) : '') +
+    '<div class="practice-actions choice-controls"><div>' +
+    (result ? nextButton() : btn("提交答案",'data-action="submit" id="submit-choice"' + (!selection.size ? ' disabled' : ''),"primary")) +
+    (result ? btn("查看本题选项",'data-action="show-options"',"text") : '<span class="form-label">' + (q.uncertain ? '可选一项或多项。' : q.key.length > 1 ? '选全后提交。' : '选择一项后提交。') + '</span>') +
+    '</div></div>';
 }
 function subjectiveContent(q) {
   const examples = q.expanded ? '<details><summary>可选扩充与例子</summary><ol>' + q.expanded.map(point => '<li>' + x(point) + '</li>').join("") + '</ol></details>' : "";
   const answer = '<div class="answer" id="answer" tabindex="-1"><strong>' + (q.type === "term" ? "必记关键词" : "答题得分点") +
     '</strong><div class="keywords">' + q.points.map(point => pill(point)).join("") + '</div><strong>讲义参考答案</strong>' +
-    q.answer.map(para => '<p>' + x(para) + '</p>').join("") + examples + '</div>';
+    q.answer.map(para => '<p>' + x(para) + '</p>').join("") + examples + sourceLine(q) + '</div>';
   const self = '<div class="self-title">' + (result === "mastered" ? "已记录为已背出。" : result === "retry" ? "已加入待回练。" : "对照讲义后自评。") + '</div>';
   return '<label class="form-label" for="draft">' + (q.type === "term" ? "先在脑中复述，也可以写下定义。" : "先写出提纲，材料题记得引用题中的词句。") +
     '</label><textarea id="draft" placeholder="在这里默写，或口头复述后直接核对。"' + (result ? " readonly" : "") + '>' + x(draft) + '</textarea>' +
@@ -2239,14 +3100,137 @@ function summaryView() {
   const refs = items.filter(q => run.results[q.id] === "reference").length;
   return heading("本轮小结",run.label + "已完成，答题结果与自评已记录。") +
     '<div class="stats-grid"><div class="stat-card"><strong>' + known + '</strong><span>答对或自评背出</span></div><div class="stat-card"><strong>' +
-    retry.length + '</strong><span>待回练</span></div><div class="stat-card"><strong>' + refs + '</strong><span>讲义参考题</span></div></div>' +
+    retry.length + '</strong><span>待回练</span></div><div class="stat-card"><strong>' + refs + '</strong><span>争议参考题</span></div></div>' +
     '<div class="actions section">' + (retry.length ? btn("重练本轮错题",'data-action="retry-round"',"primary") : "") +
     btn("返回" + PAGE_NAMES[run.returnPage],'data-action="return-round"',retry.length ? "outline" : "primary") + '</div>' +
     (retry.length ? '<section class="section"><div class="section-head"><h2>本轮需要回练</h2></div><div class="bank-list">' +
     retry.map(row).join("") + '</div></section>' : "");
 }
+function shuffledChoices() {
+  const ids = CHOICES.map(q => q.id);
+  for (let i = ids.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+  }
+  return ids;
+}
+const answeredExam = exam => exam.ids.filter(id => exam.answers[id]).length;
+
+function openExam() {
+  if (!state.exam) {
+    state.exam = {ids:shuffledChoices(), index:0, answers:{}};
+    save();
+  }
+  navigate("exam");
+}
+function goExam(index) {
+  if (!state.exam || !Number.isInteger(index) || !state.exam.ids[index]) return;
+  state.exam.index = index;
+  save();
+  navigate("exam");
+}
+function examAnswerCard(exam, current = null) {
+  return '<section class="panel exam-card" id="exam-card"><h2 tabindex="-1">答题卡</h2><p>实心为已作答，空心为待作答。点题号可跳题。</p><div class="exam-grid" aria-label="选择试卷题号">' +
+    exam.ids.map((id,i) => '<button type="button" class="exam-cell' + (exam.answers[id] ? ' filled' : '') +
+      '" data-exam-index="' + i + '" aria-label="试卷第 ' + (i+1) + ' 题，' + (exam.answers[id] ? '已作答' : '待作答') + '"' +
+      (current === i ? ' aria-current="true"' : '') + '>' + (i+1) + '</button>').join("") +
+    '</div></section>';
+}
+const examCountText = exam => "已答 " + answeredExam(exam) + " / " + exam.ids.length + " 题";
+
+function updateExamProgress() {
+  const exam = state.exam;
+  document.querySelector("#exam-count").textContent = examCountText(exam);
+  document.querySelector("#exam-meter > .track > i").style.width = pct(answeredExam(exam),exam.ids.length) + "%";
+  const current = main.querySelector('[aria-current="true"][data-exam-index]');
+  const answered = Boolean(exam.answers[exam.ids[exam.index]]);
+  current?.classList.toggle("filled",answered);
+  current?.setAttribute("aria-label","试卷第 " + (exam.index+1) + " 题，" + (answered ? "已作答" : "待作答"));
+}
+function examView() {
+  const exam = state.exam;
+  const q = currentQuestion();
+  const i = exam.index;
+  const picked = exam.answers[q.id] || "";
+  const previous = btn("上一题",'data-action="exam-prev"' + (i === 0 ? ' disabled' : ''));
+  const next = i+1 === exam.ids.length
+    ? btn("检查并交卷",'data-action="exam-review"',"primary")
+    : btn("下一题",'data-action="exam-next"',"primary");
+  return '<div class="exam-layout"><div><div class="practice-top">' +
+    btn("保存并退出",'data-page="home"') + '<button class="btn btn-text exam-card-link" type="button" data-action="exam-card">答题卡</button><strong id="exam-count" aria-live="polite">' + examCountText(exam) +
+    '</strong></div><div id="exam-meter">' + meter(pct(answeredExam(exam),exam.ids.length)) + '</div>' +
+    '<section class="panel practice-card"><div class="question-meta">' + pill("试卷第 " + (i+1) + " 题","neutral") + pill(choiceTag(q)) + '</div>' +
+    '<h1 class="question-title" id="current-q">' + x(q.q) + '</h1>' + choiceOptions(q,picked,null) +
+    '<div class="exam-controls"><div>' + previous + next + '</div>' +
+    (i+1 !== exam.ids.length ? btn("交卷检查",'data-action="exam-review"',"text") : '') + '</div></section></div>' +
+    examAnswerCard(exam,i) + '</div>';
+}
+function examReviewView() {
+  const exam = state.exam;
+  const answered = answeredExam(exam);
+  const remaining = exam.ids.length - answered;
+  const body = remaining
+    ? examCountText(exam) + "，还有 " + remaining + " 题未作答。未答的计分题按零分计算。"
+    : examCountText(exam) + "，可以交卷查看逐项解析。";
+  return heading("交卷前检查",body) + examAnswerCard(exam) +
+    '<div class="actions section">' + btn("返回答题",'data-action="exam-open"') +
+    btn(remaining ? "按当前作答交卷" : "确认交卷",'data-action="exam-submit"',"primary") + '</div>';
+}
+function submitExam() {
+  if (page !== "examReview" || !state.exam) return;
+  const exam = state.exam;
+  for (const id of exam.ids) {
+    const answer = exam.answers[id];
+    if (!answer) continue;
+    const q = BY_ID.get(id);
+    state.records[id] = {status:gradeChoice(q,answer), attempts:(record(q)?.attempts || 0)+1};
+  }
+  state.examResult = exam;
+  state.exam = null;
+  examFilter = "missed";
+  save();
+  navigate("examReport");
+}
+function resultItems() {
+  const report = state.examResult;
+  return report.ids.map((id,index) => {
+    const q = BY_ID.get(id);
+    const picked = report.answers[id] || "";
+    return {q,index,picked,outcome:gradeChoice(q,picked)};
+  });
+}
+const examMissed = () => resultItems()
+  .filter(item => ["retry","skipped"].includes(item.outcome)).map(item => item.q);
+
+function examReportView() {
+  const items = resultItems();
+  const correct = items.filter(item => item.outcome === "mastered").length;
+  const refs = items.filter(item => item.q.uncertain).length;
+  const graded = items.length - refs;
+  const missed = examMissed().length;
+  const filterLabels = {missed:"错题与漏答",all:"整卷解析",reference:"争议参考题"};
+  const tabs = Object.entries(filterLabels).map(([key,label]) => btn(label,
+    'data-exam-filter="' + key + '" aria-pressed="' + (examFilter === key) + '"')).join("");
+  const filtered = items.filter(item => examFilter === "all" || (examFilter === "reference"
+    ? item.q.uncertain : ["retry","skipped"].includes(item.outcome)));
+  const statuses = {mastered:"答对",retry:"答错",skipped:"未答",reference:"参考题"};
+  const list = filtered.map(({q,index,picked,outcome}) => '<details class="panel exam-result-row"><summary><span>第 ' + (index+1) +
+    ' 题</span><strong>' + x(q.q) + '</strong>' + pill(statuses[outcome],outcome === "reference" ? "warn" :
+      outcome === "retry" ? "bad" : "neutral") + '</summary>' +
+    choiceFeedback(q,picked,outcome) + '</details>').join("");
+  return heading("整卷成绩",examCountText(state.examResult) + "。争议参考题参与作答和核对，单列在成绩之外。") +
+    '<div class="stats-grid"><div class="stat-card"><strong>' + pct(correct,graded) +
+    '%</strong><span>计分正确率</span><span class="score-detail">' + correct + ' / ' + graded + '</span></div><div class="stat-card"><strong>' + missed +
+    '</strong><span>错题与漏答</span></div><div class="stat-card"><strong>' + refs + '</strong><span>争议参考题</span></div></div>' +
+    '<div class="actions section">' + (missed ? btn("回练本卷错题与漏答",'data-action="exam-retry"',"primary") : '') +
+    btn("返回复习首页",'data-page="home"') + '</div><div class="section"><div class="tabs">' + tabs + '</div>' +
+    '<div class="exam-result-list">' + (list || emptyPanel("本卷没有错题和漏答","仍可查看整卷解析与争议题。")) + '</div></div>';
+}
+
 function navigate(next) {
-  if (next === "practice" && !currentQuestion()) next = "home";
+  if (next === "practice" && !currentPracticeQuestion()) next = "home";
+  if ((next === "exam" || next === "examReview") && !state.exam) next = "home";
+  if (next === "examReport" && !state.examResult) next = "home";
   page = next;
   render();
   window.scrollTo(0,0);
@@ -2254,7 +3238,8 @@ function navigate(next) {
 }
 function render() {
   document.querySelector("#location").textContent = PAGE_NAMES[page];
-  const active = page === "practice" ? currentRun().returnPage : page === "summary" ? lastRun.returnPage : page;
+  const active = page === "practice" ? currentRun().returnPage : page === "summary" ? lastRun.returnPage :
+    ["exam","examReview","examReport"].includes(page) ? "home" : page;
   document.querySelectorAll(".nav button").forEach(button => {
     if (button.dataset.page === active) button.setAttribute("aria-current","page");
     else button.removeAttribute("aria-current");
@@ -2263,7 +3248,7 @@ function render() {
   const count = reviewItems("retry").length;
   navCount.textContent = count;
   navCount.hidden = !count;
-  const view = {home:homeView,bank:bankView,mistakes:mistakesView,notes:notesView,practice:practiceView,summary:summaryView};
+  const view = {home:homeView,bank:bankView,mistakes:mistakesView,notes:notesView,practice:practiceView,summary:summaryView,exam:examView,examReview:examReviewView,examReport:examReportView};
   main.innerHTML = view[page]();
   if (page === "bank") renderBankResults();
 }
@@ -2304,6 +3289,15 @@ function actionable(action,button) {
       break;
     }
     case "submit": submitChoice(); break;
+    case "show-options": document.querySelector("#current-q").scrollIntoView({block:"start"}); break;
+    case "exam-open": openExam(); break;
+    case "exam-prev": goExam(state.exam.index - 1); break;
+    case "exam-next": goExam(state.exam.index + 1); break;
+    case "exam-card": document.querySelector("#exam-card h2")?.focus(); break;
+    case "exam-review": navigate("examReview"); break;
+    case "exam-submit": submitExam(); break;
+    case "exam-result": if (state.examResult) navigate("examReport"); break;
+    case "exam-retry": start(examMissed(), "整卷错题回练", "examReport"); break;
     case "reveal":
       revealed = true;
       saveStep();
@@ -2330,6 +3324,12 @@ document.addEventListener("click", event => {
   }
   if (d.review) { reviewFilter = d.review; render(); document.querySelector('[data-review="' + d.review + '"]').focus(); }
   if (d.option) selectOption(d.option);
+  if (d.examIndex !== undefined) goExam(Number(d.examIndex));
+  if (d.examFilter) {
+    examFilter = d.examFilter;
+    render();
+    main.querySelector('[data-exam-filter="' + examFilter + '"]').focus({preventScroll:true});
+  }
   if (d.rate && revealed && !result) {
     updateRecord(currentQuestion(),d.rate);
     render();
@@ -2363,12 +3363,28 @@ main.addEventListener("change", event => {
   }
 });
 main.addEventListener("keydown", event => {
-  if (page !== "practice" || event.target.matches("textarea,input,button,select") || event.altKey || event.metaKey || event.ctrlKey) return;
+  if (!["practice","exam"].includes(page) || event.target.matches("textarea,input,button,select") || event.altKey || event.metaKey || event.ctrlKey) return;
   const q = currentQuestion();
   const letter = event.key.toUpperCase();
-  if (!result && q.type === "choice" && q.opts[LETTERS.indexOf(letter)]) selectOption(letter);
+  if ((page === "exam" || !result) && q.type === "choice" && q.opts[LETTERS.indexOf(letter)]) selectOption(letter);
 });
 if (state.run && (!Array.isArray(state.run.ids) || !BY_ID.has(state.run.ids[state.run.index]))) state.run = null;
+if (state.auditVersion < 1) {
+  for (const q of CHOICES.filter(q => q.uncertain)) {
+    if (record(q)) state.records[q.id].status = "reference";
+    if (state.run?.results[q.id]) state.run.results[q.id] = "reference";
+  }
+  const active = currentPracticeQuestion();
+  const step = state.run?.step;
+  if (active?.type === "choice" && step?.result && step.selection?.length) {
+    const revised = gradeChoice(active,selectedLetters(step.selection));
+    step.result = revised;
+    state.run.results[active.id] = revised;
+    if (record(active)) state.records[active.id].status = revised;
+  }
+  state.auditVersion = 1;
+  save();
+}
 render();
 </script>
 </body>
